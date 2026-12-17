@@ -1,0 +1,66 @@
+# Technical architecture
+
+## Approved stack
+Next.js App Router, TypeScript, Tailwind CSS, React Flow (`@xyflow/react`), GSAP (including React integration `@gsap/react` when useful), n8n for real automation, GitHub for version control. VS Code + Codex is the intended implementation workflow. Vercel is the candidate deployment target, not yet a provisioned service.
+
+## Local setup (PowerShell)
+Install Node.js with npm and Git. The verified Windows environment used Node.js 26.13.1, npm 11.20.0 and Git 2.56.1. The static preview requires no credentials or running backend.
+
+Work from the existing `automation-portfolio` repository root. Use npm and keep the checked-in starter README and project lockfile. On a fresh checkout, restore dependencies with `npm.cmd ci` before running the checks below. An existing installation can be checked in place.
+
+```powershell
+node --version
+npm.cmd --version
+git --version
+npm.cmd ls --depth=0
+npm.cmd run dev
+```
+Check the URL printed by Next.js (normally http://localhost:3000), then stop the server with Ctrl+C. Run these checks from the same directory. Next.js generates route types during development or a build. Inter is bundled through `next/font/local`, so the build no longer fetches Google Fonts.
+
+```powershell
+npm.cmd run lint
+.\node_modules\.bin\tsc.cmd --noEmit --incremental false
+npm.cmd run build
+```
+
+## Repository layout at Milestone 1A
+```text
+app/
+  layout.tsx                # root layout, local Inter and metadata
+  fonts/                    # Inter variable font and SIL Open Font License
+  page.tsx                  # static Trigger presentation
+  page.module.css           # responsive Trigger layout
+  globals.css               # Tailwind theme tokens and keyboard focus
+  favicon.ico
+public/trigger/             # Figma desktop and mobile grids and pulse rings
+docs/                       # requirements, decisions, roadmap and handoff
+AGENTS.md                   # repository-wide agent guidance
+next.config.ts              # Turbopack CSS loader and Next.js settings
+tsconfig.json               # strict TypeScript, @/* resolves from the root
+eslint.config.mjs           # Next.js Core Web Vitals and TypeScript rules
+package.json                # dev, build, start and lint scripts
+package-lock.json           # npm dependency versions
+```
+Keep the root-level `app/` layout. The local installation and generated outputs in `node_modules/`, `.next/` and `next-env.d.ts` are ignored. See [Developer handoff](DEVELOPER_HANDOFF.md) for verified versions and results.
+
+## Approved boundaries for future work
+Introduce `components/workspace/`, `components/nodes/`, `components/motion/`, `components/ui/` and `lib/workspace/` only as needed. Keep typed content independent of the graph. A future `content/` directory and `app/api/contact/` endpoint remain proposals.
+
+- React Flow exclusively controls the viewport and camera, including pan, zoom, fit and focus. Use its nodes, edges, minimap and controls. Import its CSS, size its parent explicitly and disable visitor edits and connection creation.
+- GSAP sequences execution signals and content reveals. Keep viewport transforms under React Flow's control.
+- Canvas 2D draws the non-interactive dot grid. Use a static fallback for touch and reduced motion.
+- Local React state tracks navigation, visited nodes and traversed edges for the session. No additional state library is needed.
+- Keep browser APIs and interaction inside client components. Preserve server-compatible content, accessible routes and metadata. Plan for readable mobile layouts, keyboard access, visible focus and reduced motion from the first UI milestone.
+- Defer advanced semantic zoom and n8n. No new database, auth, CMS, 3D or paid infrastructure for the initial release.
+
+## Contact automation (later)
+Proposed production flow: custom accessible form -> Next.js server endpoint -> validation/rate limiting/spam protection -> authenticated server-to-server request to n8n webhook -> store inquiry and notify Lance -> confirmed response. Google Sheets/email are candidates, not finalized. Return accurate failure or success, avoid duplicate processing, keep credentials in server-side environment variables and never expose secret webhook tokens. Do not transmit live messages during UI prototyping. Public n8n hosting/connectivity and production security need review; local Docker alone is insufficient for external visitors.
+
+## Official references
+- Next.js setup: https://nextjs.org/docs/app/getting-started/installation
+- React Flow: https://reactflow.dev/learn
+- GSAP: https://gsap.com/docs/v3/Installation/
+- n8n Webhook: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/
+- n8n response: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.respondtowebhook/
+- Figma MCP: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/
+- Codex repository guidance: https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex
