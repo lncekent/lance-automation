@@ -151,10 +151,6 @@
   font-weight: 600;
 }
 
-.workspace h1:focus {
-  outline: none;
-}
-
 @media (max-width: 80rem), (max-height: 48rem) {
   .canvas .map {
     margin: 0 0.5rem 0.25rem 0;

@@ -95,7 +95,11 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
         setRouteEnd(view);
         setVisited(previous => previous.has(view) ? previous : new Set(previous).add(view));
       }
-      document.querySelector<HTMLElement>("h1:not([inert] *)")?.focus({ preventScroll: true });
+      const heading = document.querySelector<HTMLElement>("h1:not([inert] *)");
+      // Home can reuse an already scrolled panel. Reset its reading position
+      // without letting browser focus scroll the React Flow viewport.
+      heading?.closest("section")?.scrollTo({ top: 0 });
+      heading?.focus({ preventScroll: true });
     }
 
     function finish() {

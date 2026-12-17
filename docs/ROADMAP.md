@@ -41,15 +41,18 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 - [x] #10 Fit the overview, show a desktop minimap, and provide Quick access, Home, Back and zoom controls.
 - [x] Run lint, type checking, production build and targeted Chrome checks. See [M1B evidence](DEVELOPER_HANDOFF.md).
 
-**Milestone 1C · Execution and motion** has passed the local engineering checks below. [Issues #11–13](https://github.com/lncekent/lance-automation/milestone/5) remain open for independent QA and Lance’s approval.
+**Milestone 1C · Execution and motion** passed independent QA and received Lance’s approval at `75c29d7`. [PR #32](https://github.com/lncekent/lance-automation/pull/32) merged at `7b97929`. [M1C and Issues #11–13](https://github.com/lncekent/lance-automation/milestone/5) are closed.
 
 - [x] #11 Pulse a single outline around the idle Trigger, retain the click sequence and hide the React Flow credit through its API. Preserve the MIT notice. Use solid gray connections, a Digital Blue route and a Signal Blue execution pulse.
 - [x] #12 Derive the current route from the graph. Preserve it in Overview and on interruption. Keep cumulative visit checkmarks separate. Verify Back, Home, direct jumps, branch switching and resize.
 - [x] #13 Hold displacement under a stationary mouse. Stop drawing when settled, ease back on exit and retain static touch and reduced-motion fallbacks.
 
-**Milestone 1D · Accessibility and validation** requires separate authorization.
+**Milestone 1D · Accessibility and validation** is authorized for implementation and independent review. [M1D](https://github.com/lncekent/lance-automation/milestone/6) and [integrated M1](https://github.com/lncekent/lance-automation/milestone/2) remain open until QA and PM acceptance.
 
-- [ ] Complete integrated keyboard, mobile, reduced-motion and accessibility regression checks.
+- [x] #14 Check keyboard and touch access to both branches, heading focus, names, contrast, compact layouts and reduced motion.
+- [x] #15 Exercise the read-only graph, free exploration, minimap, resize, interruptions, history and pointer behavior. Record reproduction steps and results in the [handoff](DEVELOPER_HANDOFF.md).
+- [x] #6 Demonstrate Trigger, Meet Lance, Switch, About Me and Projects in one workspace with Home and Overview. Engineering evidence is ready for review.
+- [ ] Obtain independent QA and Lance’s approval for M1D and #6 before closing M1. M2 requires separate authorization.
 
 ## Later milestones
 2. All approved nodes and content model; 3. project/blog/credential inspection and shareable routes; 4. complete responsive and accessibility work; 5. secure n8n contact integration; 6. QA, deployment and documentation. Optional later: light mode, live automation lab, command palette, semantic zoom enhancement. Do not mark milestones complete without evidence.

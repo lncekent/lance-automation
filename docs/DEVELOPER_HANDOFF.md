@@ -2,6 +2,46 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-17 | M1D accessibility and validation
+
+**Status** — Tested implementation [52cbfbd](https://github.com/lncekent/lance-automation/commit/52cbfbda5637f61e480e651460f2e960d761105f) on `feature/m1d-accessibility-validation` from synchronized `main` at `7b97929`. [#14](https://github.com/lncekent/lance-automation/issues/14), [#15](https://github.com/lncekent/lance-automation/issues/15) and [#6](https://github.com/lncekent/lance-automation/issues/6) await independent QA and Lance’s approval. M1 and M1D remain open.
+
+### Findings and retests
+
+| Reproduce | Before | Verified result |
+|---|---|---|
+| At 320×568, Skip to Meet Lance, Tab down to the Switch action, then use Home. | Focus moved to the existing heading while its top was 31 px above the viewport. | The panel returns to scroll position zero and the heading is visible. Browser focus leaves the React Flow viewport alone. |
+| Navigate with Tab, Enter and Space, then inspect Overview at 568×320. | Heading outlines were suppressed and the fitted card outline was under one screen pixel. | Keyboard focus remains visible on headings and controls. The fitted outline is 2 CSS pixels. See [desktop Switch](screenshots/m1d/switch-focus-1440x900.png) and [mobile Overview](screenshots/m1d/overview-focus-390x844.png). |
+| Inspect the accessibility tree and tap Skip on a compact screen. | The application had no name, metric actions included XX and Skip measured 17 px high. | Portfolio workflow has a name. Metric actions identify Projects and Languages in About Me. Skip measures 44 px high. |
+| Inspect compact labels and controls, then compare lines against the canvas. | At 320 px, metric labels shrank to 10 px. Neutral paths and scroll thumbs measured 1.57:1. | Labels are 12 px. An intermediate wrap in Certifications was corrected and retested. The solid neutral stroke now measures 3.25:1. |
+
+### Reproduce the integrated checks
+
+1. From a fresh load, Tab to Execute and press Enter or Space. Repeat with Skip, then with reduced motion enabled. Check Continue, the Trigger handoff and heading focus. With reduced motion, check that the camera lands immediately and the grid stays still.
+2. Reach Switch from Meet Lance. Open About Me, return, open Projects and return again. Use Home, Quick access and Fit view. Both sample destinations stay labeled. The same five nodes and four edges remain mounted without reloading the page.
+3. Jump directly from Meet Lance to Projects. Overview shows the route through Switch without marking it visited. Visit both branches. Checkmarks persist while only the latest route is blue. Pan and zoom, inspect the minimap, select a node and use Back to restore the saved viewport.
+4. During branch travel, try another destination, keyboard focus, drag or zoom. Check that the signal clears and the abandoned destination receives no visit or stale focus. Resize during uninterrupted travel and confirm one arrival. Reload to clear the session.
+5. Hold the mouse still, move away and leave. Canvas drawing stops both while displaced and at rest. Try touch scrolling, taps, pinch and pan. Verify the grid remains static with touch or reduced motion.
+
+### Environment and actual results
+
+- `npm.cmd ls --depth=0`, `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false` and `npm.cmd run build` passed. The build generated 4/4 static pages. No dependencies were added.
+- Ran headless browsers via DevTools Protocol with isolated profiles against `next start --hostname 127.0.0.1` on ports 3012–3014. Viewports across the runs were 1440×900, 1366×820, 1024×768, 768×1024, 390×844, 320×568 and 568×320. Routine captures are ignored under `.qa/m1d/`.
+
+| Browser | Checks passed |
+|---|---|
+| Chrome 158 | Keyboard-only guided journeys, Shift+Tab, named application and controls, headings, touch-emulated journeys, contrast, compact layout, fit and idle pulse. Keyboard Home restored the heading to 149.5 px from the top at 320×568. |
+| Edge 159 | Guided touch, handoff, active routes, checkmarks, resize, rapid interruptions, grid settling, DPR cap, hidden-page cleanup and reduced motion. |
+| Brave 1.101.66, Chromium 159 | Normal and reduced-motion journeys, read-only graph, minimap, pan and zoom restoration, visible inactive controls, touch gestures, repeated entry and listener cleanup. |
+
+Computed colors on the tested surfaces gave 18.92:1 for primary text on canvas, 7.19:1 for secondary text on cards, 7.25:1 for focus on cards, 3.83:1 for the active route and 3.25:1 for gray connections on canvas. These are targeted [text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) checks. A byte comparison of the served MIT notice initially flagged Windows line endings. The text matched after newline normalization.
+
+**Files and limits** — Updated Trigger and global CSS, SignalEdge styles, PortfolioNode and Workspace components and styles, and `useJourney.ts`. Updated README, architecture, design, interactions, roadmap, decisions and this handoff. All three browsers use Chromium. Firefox/Gecko and Safari/WebKit were unavailable. Physical touch devices and assistive technology software were not exercised. Final runs reported no browser warnings or errors. No blocking defect remains in the tested flows. Independent QA should repeat the steps above before Lance considers merge and acceptance. M2 remains outside scope.
+
+## 2026-12-17 | M1C acceptance
+
+Confirmed [PR #32](https://github.com/lncekent/lance-automation/pull/32) still pointed to the QA-approved `75c29d7`. Used `gh pr merge --merge --match-head-commit` and verified the merge at `7b97929`. Checked all 11 criteria and closed #11–13 as completed. Closed M1C through `gh api`. Its aggregate counter still reported three open items, while each issue was closed and the open-item list was empty. Integrated M1 remains open. Ran `git fetch origin main`, `git switch main`, `git merge --ff-only origin/main` and `git switch --no-track -c feature/m1d-accessibility-validation main`.
+
 ## 2026-12-17 | M1C opening pulse follow-up
 
 Lance requested the [opening Trigger pulse](screenshots/m1c/trigger-1440x900.png) again for [#11](https://github.com/lncekent/lance-automation/issues/11). A CSS outline in `app/page.module.css` expands and fades every 2.8 seconds while idle. Static rings remain removed. Updated the interaction and design references, architecture, README, roadmap, decision log and desktop capture.

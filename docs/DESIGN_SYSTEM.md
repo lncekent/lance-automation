@@ -28,7 +28,8 @@ Official brand: Deep Navy #101828, Digital Blue #2563EB, Soft White #F8FAFC. Web
 | canvas | #0A0A0A | Main workspace |
 | surface | #141414 | Nodes, panels |
 | raised | #1C1C1E | Elevated elements |
-| line | #333333 | Subtle borders, inactive edges |
+| line | #333333 | Subtle decorative borders |
+| connection | #626262 | Inactive edges and panel scrollbars |
 | text | #F8FAFC | Primary text |
 | secondary | #A1A1AA | Secondary text |
 | decorative | #71717A | Decorative metadata; check contrast before use as text |
@@ -46,5 +47,7 @@ Inter throughout, preferably via Next.js font optimization. Apple-inspired restr
 Keep the 80 px rounded-square Trigger and lightning icon from V.01. A single Signal Blue outline pulses around the idle action, with less expansion on compact screens. Omit static rings and disable the pulse for reduced motion. Retain subtle hover brightness, visible keyboard focus and the click sequence.
 
 Use solid gray connections outside the active route. The active route is slightly thicker and Digital Blue. A brighter Signal Blue stroke and moving pulse identify execution. Node checkmarks remain visible on visited branches after their lines turn gray. See the [interaction rules](INTERACTION_SPEC.md#navigation-and-camera).
+
+Preserve the Signal Blue focus outline on keyboard entry to headings, controls and cards. At the fitted Overview scale, compensate for camera zoom so the outline remains 2 CSS pixels wide. Keep Skip intro at least 44 CSS pixels high and compact metric labels at 12 px.
 
 Trigger action, primary/secondary actions, compact workspace controls, node containers, conditional choices, metrics, minimap, inspection panels, state indicators, form fields. Use varied node layouts, not identical rectangles everywhere. No excessive glass, glows, gradients or outer-space scenery. The grid is subtle, not the focal point. Use real logo/portrait assets when supplied. Visual fidelity is evaluated against the Figma frames, not against generic dashboard templates.

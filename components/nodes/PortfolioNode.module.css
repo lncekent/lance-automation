@@ -9,7 +9,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-line) transparent;
+  scrollbar-color: var(--color-connection) transparent;
   padding: 0.5rem;
 }
 
@@ -81,7 +81,9 @@
   }
 
   .summary span { display: none; }
-  .summary strong { font-size: 13cqw; }
+  /* Keep compact labels readable at the fitted overview scale. */
+  .summary strong { font-size: clamp(13cqw, calc(14 * var(--fit-unit, 1px)), 15.5cqw); }
+  .card .check { font-size: clamp(7cqw, calc(12 * var(--fit-unit, 1px)), 12cqw); }
 }
 
 .summary span:first-child, .summary span:last-child {
@@ -94,8 +96,8 @@
 }
 
 .card:focus-visible, .bolt:focus-visible {
-  outline-width: 10px;
-  outline-offset: 12px;
+  outline-width: calc(2 * var(--fit-unit, 5px));
+  outline-offset: calc(2 * var(--fit-unit, 6px));
 }
 
 .label, .link {
@@ -306,6 +308,11 @@
 
   .metrics > * {
     padding-inline: 0.375rem;
-    font-size: clamp(0.625rem, 3.5cqw, 0.75rem);
+    font-size: 0.75rem;
   }
+}
+
+@container (width < 20rem) {
+  /* Give the longer Certifications label room on 320px phones. */
+  .metrics { grid-template-columns: 0.85fr 1fr 1.15fr; }
 }
