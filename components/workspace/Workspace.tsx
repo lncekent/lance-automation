@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { MiniMap, ReactFlow, type ReactFlowInstance, type Edge } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { connections, destinations, maxZoom, minZoom, routeTo, type Size, type WorkspaceNode } from "@/lib/workspace/graph";
@@ -61,6 +61,7 @@ export function Workspace() {
         </header>
 
         <main className={styles.canvas} ref={canvas} data-view={view} data-launching={handoff || undefined}
+          style={overview ? { "--fit-unit": `${1 / graph.viewport.zoom}px` } as CSSProperties : undefined}
           aria-label="Portfolio workspace"
           onWheelCapture={interrupt}
           onPointerDownCapture={event => {
@@ -75,6 +76,7 @@ export function Workspace() {
             </div>
           )}
           <ReactFlow<WorkspaceNode>
+            aria-label="Portfolio workflow"
             nodes={nodes}
             edges={edges}
             edgeTypes={edgeTypes}

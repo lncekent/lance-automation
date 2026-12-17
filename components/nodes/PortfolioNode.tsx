@@ -104,8 +104,10 @@ function Meet() {
         <button type="button" onClick={() => go("projects")}>Explore my work</button>
       </div>
       <div className={styles.metrics} role="group" aria-label="Placeholder metrics">
-        <button type="button" onClick={() => go("projects")}><strong>XX</strong>Projects</button>
-        <button type="button" onClick={() => go("about")}><strong>XX</strong>Languages</button>
+        <button type="button" onClick={() => go("projects")}><strong aria-hidden="true">XX</strong>Projects</button>
+        <button type="button" onClick={() => go("about")}>
+          <strong aria-hidden="true">XX</strong>Languages<span className="sr-only"> in About Me</span>
+        </button>
         <div><strong>XX</strong>Certifications</div>
       </div>
       <button type="button" className={styles.path} onClick={() => go("switch")}>
