@@ -5,9 +5,28 @@ import styles from "./PortfolioNode.module.css";
 
 export const Navigate = createContext<(view: View) => void>(() => {});
 
+// Panning can reveal other destinations without entering Overview. Keep their
+// names available to assistive technology and skip off-canvas stops on Tab.
+function trackTabStops(element: HTMLElement | null) {
+  if (!element) return;
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const buttons = target instanceof HTMLButtonElement ? [target] : target.querySelectorAll("button");
+      buttons.forEach(button => { button.tabIndex = isIntersecting ? 0 : -1; });
+    }
+  });
+  // Tab must still scroll a visible reading panel to actions below the fold.
+  if (element instanceof HTMLButtonElement || element.scrollHeight > element.clientHeight) {
+    observer.observe(element);
+  } else {
+    element.querySelectorAll("button").forEach(button => observer.observe(button));
+  }
+  return () => observer.disconnect();
+}
+
 export function PortfolioNode({ data }: NodeProps<WorkspaceNode>) {
   const go = useContext(Navigate);
-  const { destination: id, active, overview, vertical } = data;
+  const { destination: id, active, vertical } = data;
   const { name, label, detail } = destinations[id];
   const focused = active && id !== "trigger";
   const panel = useRef<HTMLElement>(null);
@@ -15,15 +34,21 @@ export function PortfolioNode({ data }: NodeProps<WorkspaceNode>) {
   useLayoutEffect(() => {
     const element = panel.current;
     if (!element) return;
+    let stopTracking: (() => void) | undefined;
     // Reserve scroll gestures for reading only when a panel actually overflows.
     const observer = new ResizeObserver(() => {
       const scrolls = element.scrollHeight > element.clientHeight;
       element.classList.toggle("nowheel", scrolls);
       element.classList.toggle("nopan", scrolls);
+      stopTracking?.();
+      stopTracking = trackTabStops(element);
     });
     observer.observe(element);
     observer.observe(element.firstElementChild!);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      stopTracking?.();
+    };
   }, [focused]);
   return (
     <>
@@ -39,8 +64,7 @@ export function PortfolioNode({ data }: NodeProps<WorkspaceNode>) {
           type="button"
           className={id === "trigger" ? styles.bolt : styles.card}
           onClick={() => go(id)}
-          tabIndex={overview ? 0 : -1}
-          aria-hidden={!overview}
+          ref={trackTabStops}
           aria-label={id === "switch" ? "Explore via Switch" : name}
         >
           {id === "trigger" ? <span>ϟ</span> : (

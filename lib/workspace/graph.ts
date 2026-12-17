@@ -14,7 +14,6 @@ export type Size = { width: number; height: number };
 export type WorkspaceNode = Node<{
   destination: Destination;
   active: boolean;
-  overview: boolean;
   vertical: boolean;
 }, "portfolio">;
 
@@ -85,7 +84,7 @@ export function layout(view: View, size: Size) {
       position: { x: x - width / 2, y: y - height / 2 },
       width,
       height,
-      data: { destination, active: view === destination, overview, vertical: mobile },
+      data: { destination, active: view === destination, vertical: mobile },
       style: { pointerEvents: "all" },
     } satisfies WorkspaceNode;
   });

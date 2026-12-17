@@ -57,15 +57,26 @@ export function Workspace() {
     previousTarget.current = target;
     const { restore } = target;
     const sameSize = restore?.size.width === size.width && restore.size.height === size.height;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const duration = changed && !intro && !target.immediate && !reduce ? 450 : 0;
-    void flow.setViewport(sameSize ? restore.viewport : graph.viewport, { duration });
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const destination = sameSize ? restore.viewport : graph.viewport;
+    const duration = changed && !intro && !target.immediate && !motion.matches ? 450 : 0;
+    const movement = flow.setViewport(destination, { duration });
+    // A preference change during travel should finish the current move only.
+    const finish = () => void flow.setViewport(destination, { duration: 0 });
+    const detach = () => motion.removeEventListener("change", finish);
+    if (duration) {
+      motion.addEventListener("change", finish, { once: true });
+      void movement.finally(detach);
+    }
     if (changed) {
       // Prevent native focus scrolling from shifting React Flow's viewport.
       const frame = requestAnimationFrame(() => {
         document.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
       });
-      return () => cancelAnimationFrame(frame);
+      return () => {
+        cancelAnimationFrame(frame);
+        detach();
+      };
     }
   }, [flow, graph, intro, size, target]);
 
@@ -130,8 +141,8 @@ export function Workspace() {
             <button type="button" onClick={back} disabled={!history.length}>Back</button>
             <button type="button" onClick={() => navigate("meet")}>Home</button>
             <button type="button" onClick={() => navigate("overview")}>Fit view</button>
-            <button type="button" onClick={() => flow?.zoomOut()} aria-label="Zoom out">−</button>
-            <button type="button" onClick={() => flow?.zoomIn()} aria-label="Zoom in">+</button>
+            <button type="button" onClick={() => flow?.zoomOut({ duration: 0 })} aria-label="Zoom out">−</button>
+            <button type="button" onClick={() => flow?.zoomIn({ duration: 0 })} aria-label="Zoom in">+</button>
           </nav>
         </footer>
       </div>
