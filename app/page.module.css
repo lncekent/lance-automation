@@ -27,8 +27,12 @@
   }
 }
 
-.screen button[aria-disabled="true"] {
-  cursor: not-allowed;
+.screen button {
+  cursor: pointer;
+}
+
+.title:focus {
+  outline: none;
 }
 
 .header {
@@ -44,7 +48,11 @@
   font-weight: 600;
 }
 
-.skip,
+.skip {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
 .tagline {
   display: none;
 }

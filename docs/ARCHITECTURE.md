@@ -4,9 +4,9 @@
 Next.js App Router, TypeScript, Tailwind CSS, React Flow (`@xyflow/react`), GSAP (including React integration `@gsap/react` when useful), n8n for real automation, GitHub for version control. VS Code + Codex is the intended implementation workflow. Vercel is the candidate deployment target, not yet a provisioned service.
 
 ## Local setup (PowerShell)
-Install Node.js with npm and Git. The verified Windows environment used Node.js 26.13.1, npm 11.20.0 and Git 2.56.1. The static preview requires no credentials or running backend.
+Install Node.js with npm and Git. The verified Windows environment used Node.js 26.13.1, npm 11.20.0 and Git 2.56.1. The workspace requires no credentials or running backend.
 
-Work from the existing `automation-portfolio` repository root. Use npm and keep the checked-in starter README and project lockfile. On a fresh checkout, restore dependencies with `npm.cmd ci` before running the checks below. An existing installation can be checked in place.
+Work from the existing `automation-portfolio` repository root. On a fresh checkout, restore dependencies from the lockfile with `npm.cmd ci` before running the checks below. An existing installation can be checked in place.
 
 ```powershell
 node --version
@@ -23,15 +23,18 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
-## Repository layout at Milestone 1A
+## Repository layout at Milestone 1B
 ```text
 app/
   layout.tsx                # root layout, local Inter and metadata
   fonts/                    # Inter variable font and SIL Open Font License
-  page.tsx                  # static Trigger presentation
+  page.tsx                  # server entry for the client workspace
   page.module.css           # responsive Trigger layout
   globals.css               # Tailwind theme tokens and keyboard focus
   favicon.ico
+components/workspace/       # React Flow, viewport history, controls and minimap
+components/nodes/           # opening Trigger, graph cards and focused views
+lib/workspace/graph.ts      # typed topology, responsive anchors and framing
 public/trigger/             # Figma desktop and mobile grids and pulse rings
 docs/                       # requirements, decisions, roadmap and handoff
 AGENTS.md                   # repository-wide agent guidance
@@ -43,8 +46,13 @@ package-lock.json           # npm dependency versions
 ```
 Keep the root-level `app/` layout. The local installation and generated outputs in `node_modules/`, `.next/` and `next-env.d.ts` are ignored. See [Developer handoff](DEVELOPER_HANDOFF.md) for verified versions and results.
 
-## Approved boundaries for future work
-Introduce `components/workspace/`, `components/nodes/`, `components/motion/`, `components/ui/` and `lib/workspace/` only as needed. Keep typed content independent of the graph. A future `content/` directory and `app/api/contact/` endpoint remain proposals.
+## Spatial engine
+One React Flow instance stays mounted behind the opening Trigger. It is inert until entry. Five custom nodes share four read-only connections. Overview and focused views use the same node IDs and center positions within each layout. On narrow portrait screens, the graph runs vertically. Focused panels scroll independently when their content overflows.
+
+React Flow computes the camera with `getViewportForBounds` and applies it with `setViewport`. Skip and reduced motion move immediately. React state keeps a session stack of views and viewport snapshots. Back restores the saved pan and zoom at the same size, or reframes the destination after a resize. The desktop minimap yields to Quick access and Fit view on small screens.
+
+## Approved boundaries
+Keep typed content independent of the graph. Future motion, shared UI, production content and contact modules should be introduced only when their milestones require them.
 
 - React Flow exclusively controls the viewport and camera, including pan, zoom, fit and focus. Use its nodes, edges, minimap and controls. Import its CSS, size its parent explicitly and disable visitor edits and connection creation.
 - GSAP sequences execution signals and content reveals. Keep viewport transforms under React Flow's control.

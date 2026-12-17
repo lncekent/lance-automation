@@ -9,6 +9,7 @@ Trigger -> signal propagation -> camera reveal -> Meet Lance -> Switch -> chosen
 - Inspect: detailed case study, article or credential opens a readable panel, with return to prior canvas position.
 - Guided execution, free pan/zoom and quick navigation coexist. Include minimap, fit-to-view, Home, Back, direct Contact and a clear path to all five main nodes. Do not require every node to be visited.
 - Follow the Signal: on selection, illuminate only the relevant path, animate a small signal along it, move camera toward destination and reveal content. Target ordinary transitions around 400-800ms; avoid long detours for direct navigation. Cancel/replace pending transitions on new input; never trap visitors in a running animation.
+- In M1C, inactive connections stay neutral. Reserve blue for the current execution path. Restore the previous path to neutral when execution ends or the visitor switches branches. Keep visited-state cues distinct from the active signal.
 - Visual history: track visited nodes and traversed edges in session state; use checkmarks and subdued highlights. Optional local persistence across reloads is a later choice; avoid tracking personal information. No locked content, gamification or mandatory completion.
 - Semantic zoom is a proposed enhancement: show icon/name at a distance, preview as approaching, readable details when focused. Use stable size/layout and thresholds to avoid jitter. Implement only after baseline camera behavior is reliable.
 

@@ -21,6 +21,7 @@ Build **The Executable Portfolio**, a premium, interactive AI automation portfol
 - Never invent personal statistics, credentials, testimonials, results or real project data. Clearly mark demo content and placeholders.
 - Keep real secrets server-side, never commit them, and never expose n8n credentials or webhook secrets in client code. No live contact submission until approved and tested.
 - Run available lint, type checks and build after changes; report actual results and anything not tested. Do not claim a visual test was performed unless it was.
+- Follow the [visual evidence policy](docs/COLLABORATION.md#visual-evidence). Keep temporary screenshots, recordings and generated QA artifacts in ignored `.qa/`. For significant UI work, share only representative evidence, usually one desktop and one mobile capture. Preserve useful milestone references in `docs/screenshots/` and verify reviewer access through GitHub or an approved alternative. For nonvisual changes, use code review, test results and the handoff.
 - Keep this file concise. Record material decisions in `docs/DECISIONS.md` and update the milestone in `docs/ROADMAP.md` after work. Do not silently change approved requirements.
 - If the Figma integration is unavailable, report that and use the written specification; do not pretend to have inspected the design.
 
