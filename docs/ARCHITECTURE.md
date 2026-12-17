@@ -23,7 +23,7 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
-## Repository layout at Milestone 1C
+## Repository layout at Milestone 1D
 ```text
 app/
   layout.tsx                # root layout, local Inter and metadata
@@ -52,6 +52,8 @@ Keep the root-level `app/` layout. The local installation and generated outputs 
 One React Flow instance stays mounted behind the opening Trigger. It is inert until entry. Five custom nodes share four read-only connections. Overview and focused views use the same node IDs and center positions within each layout. On narrow portrait screens, the graph runs vertically. Focused panels scroll independently when their content overflows.
 
 React Flow computes the camera with `getViewportForBounds` and applies it with `setViewport`. Skip and reduced motion move immediately. React state keeps a session stack of views and viewport snapshots. Back restores the saved pan and zoom at the same size, or reframes the destination after a resize. The desktop minimap yields to Quick access and Fit view on small screens.
+
+The React Flow application is named “Portfolio workflow”. On completion, `useJourney` resets only the destination panel’s scroll position before focusing its heading with `preventScroll`. At the Overview fit, `--fit-unit` converts a screen pixel to graph units for focus outlines and compact text. Manual zoom remains under React Flow control.
 
 ## Execution and motion
 
