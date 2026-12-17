@@ -1,6 +1,8 @@
 import { createContext, useContext, useLayoutEffect, useRef } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { destinations, type View, type WorkspaceNode } from "@/lib/workspace/graph";
+import { metrics, profile } from "@/lib/content/portfolio";
+import { PortfolioSection, Switch } from "./PortfolioSections";
 import styles from "./PortfolioNode.module.css";
 
 export const Navigate = createContext<(view: View) => void>(() => {});
@@ -9,17 +11,19 @@ export const Navigate = createContext<(view: View) => void>(() => {});
 // names available to assistive technology and skip off-canvas stops on Tab.
 function trackTabStops(element: HTMLElement | null) {
   if (!element) return;
+  const controls = "button, input, textarea, a[href]";
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
-      const buttons = target instanceof HTMLButtonElement ? [target] : target.querySelectorAll("button");
-      buttons.forEach(button => { button.tabIndex = isIntersecting ? 0 : -1; });
+      const stops = target instanceof HTMLElement && target.matches(controls)
+        ? [target] : target.querySelectorAll<HTMLElement>(controls);
+      stops.forEach(stop => { stop.tabIndex = isIntersecting ? 0 : -1; });
     }
   });
   // Tab must still scroll a visible reading panel to actions below the fold.
   if (element instanceof HTMLButtonElement || element.scrollHeight > element.clientHeight) {
     observer.observe(element);
   } else {
-    element.querySelectorAll("button").forEach(button => observer.observe(button));
+    element.querySelectorAll(controls).forEach(stop => observer.observe(stop));
   }
   return () => observer.disconnect();
 }
@@ -57,7 +61,7 @@ export function PortfolioNode({ data }: NodeProps<WorkspaceNode>) {
       )}
       {focused ? (
         <section ref={panel} className={styles.panel} aria-label={name}>
-          {id === "meet" ? <Meet /> : id === "switch" ? <Switch /> : <Sample id={id} />}
+          {id === "meet" ? <Meet /> : id === "switch" ? <Switch go={go} /> : <PortfolioSection id={id} go={go} />}
         </section>
       ) : (
         <button
@@ -78,7 +82,7 @@ export function PortfolioNode({ data }: NodeProps<WorkspaceNode>) {
           )}
         </button>
       )}
-      {id !== "about" && id !== "projects" && (
+      {(id === "trigger" || id === "meet" || id === "switch") && (
         <Handle type="source" position={vertical ? Position.Bottom : Position.Right} isConnectable={false} />
       )}
     </>
@@ -92,23 +96,23 @@ function Meet() {
       <div className={styles.bio}>
         <p className={styles.label}>01 / Initialization</p>
         <p className={styles.hello}>Hello, human.</p>
-        <h1 tabIndex={-1}>I’m Lance.</h1>
-        <p className={styles.role}>AI &amp; Automation</p>
-        <p className={styles.copy}>
-          I build intelligent workflows that simplify work, connect systems and make repetitive tasks easier.
-        </p>
+        <h1 tabIndex={-1}>I’m {profile.name}.</h1>
+        <p className={styles.role}>{profile.role}</p>
+        <p className={styles.copy}>{profile.introduction}</p>
       </div>
       <div className={styles.portrait}><strong>LA</strong>Portrait placeholder</div>
       <div className={styles.actions}>
-        <button type="button" disabled title="Contact is unavailable in this preview">Let’s connect</button>
+        <button type="button" onClick={() => go("contact")}>Let’s connect</button>
         <button type="button" onClick={() => go("projects")}>Explore my work</button>
       </div>
-      <div className={styles.metrics} role="group" aria-label="Placeholder metrics">
-        <button type="button" onClick={() => go("projects")}><strong aria-hidden="true">XX</strong>Projects</button>
-        <button type="button" onClick={() => go("about")}>
-          <strong aria-hidden="true">XX</strong>Languages<span className="sr-only"> in About Me</span>
-        </button>
-        <div><strong>XX</strong>Certifications</div>
+      <div className={styles.metrics} role="group" aria-label="Portfolio metrics">
+        {metrics.map(({ label, destination, count }) => (
+          <button type="button" key={destination} onClick={() => go(destination)}
+            title={count ? undefined : "Count unavailable until records are published"}>
+            <strong aria-hidden="true">{count || "—"}</strong>
+            {label}<span className="sr-only">{count ? ", " + count : ", count unavailable"}. Open {destinations[destination].name}</span>
+          </button>
+        ))}
       </div>
       <button type="button" className={styles.path} onClick={() => go("switch")}>
         <span className={styles.label}>02 / Switch</span>
@@ -116,81 +120,6 @@ function Meet() {
         <span>Choose your next path.</span>
         <span className={styles.link}>Explore ↗</span>
       </button>
-    </div>
-  );
-}
-
-function Switch() {
-  const go = useContext(Navigate);
-  return (
-    <div className={styles.content}>
-      <p className={styles.label}>02 / Switch</p>
-      <h1 tabIndex={-1}>Curiosity detected.</h1>
-      <p className={styles.copy}>What would you like to explore? Different intentions, different paths.</p>
-      <div className={styles.choices}>
-        <button type="button" onClick={() => go("about")}>
-          <span className={styles.label}>About Me</span>
-          <strong>Who’s behind these workflows?</strong>
-          <span>Education, experience and skills.</span>
-          <span className={styles.link}>Explore ↗</span>
-        </button>
-        <button type="button" onClick={() => go("projects")}>
-          <span className={styles.label}>Projects</span>
-          <strong>What have you built?</strong>
-          <span>Solutions and case studies.</span>
-          <span className={styles.link}>Explore ↗</span>
-        </button>
-      </div>
-    </div>
-  );
-}
-
-const samples = {
-  projects: {
-    heading: "Ideas, executed.",
-    label: "04 / Execution library",
-    description: "Explore the systems behind the solutions. These are demo concepts.",
-    items: [
-      ["Intelligent email assistant", "Classify incoming messages and prepare drafts."],
-      ["Automated lead pipeline", "Capture, qualify and route business inquiries."],
-      ["Document processing", "Extract, validate and organize information."],
-    ],
-  },
-  about: {
-    heading: "More than workflows.",
-    label: "03 / Human node",
-    description: "The human behind the systems. Sample profile with placeholder content.",
-    items: [
-      ["Education", "Academic background and relevant training."],
-      ["Experience", "Professional roles, internships and volunteering."],
-      ["Skills & toolkit", "Programming, automation platforms and integrations."],
-    ],
-  },
-};
-
-function Sample({ id }: { id: "projects" | "about" }) {
-  const go = useContext(Navigate);
-  const { label, heading, description, items } = samples[id];
-  return (
-    <div className={styles.content}>
-      <p className={styles.label}>{label}</p>
-      <h1 tabIndex={-1}>{heading}</h1>
-      <p className={styles.copy}>{description}</p>
-      <div className={styles.samples}>
-        {items.map(([title, text], index) => (
-          <article key={title}>
-            <p className={styles.label}>{id === "projects" ? "Demo concept" : "Sample profile"} / 0{index + 1}</p>
-            {id === "projects" && (
-              <div aria-hidden="true" className={styles.steps}>
-                {["In", "AI", "If", "Out"].map(step => <span key={step}>{step}</span>)}
-              </div>
-            )}
-            <h2>{title}</h2>
-            <p>{text}</p>
-          </article>
-        ))}
-      </div>
-      <button type="button" className={styles.return} onClick={() => go("switch")}>← Return to Switch</button>
     </div>
   );
 }
