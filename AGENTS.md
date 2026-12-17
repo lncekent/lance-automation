@@ -1,3 +1,29 @@
+# Lance Automation | Agent instructions
+
+## Mission and current phase
+Build **The Executable Portfolio**, a premium, interactive AI automation portfolio. V.01 Figma design is approved. The library-assisted stack is approved. Current phase: local setup, then a small spatial-engine proof of concept. Do not implement the full portfolio in one pass.
+
+## Read before editing
+- Follow `docs/COLLABORATION.md`. Read the issue, confirm scope and work on a dedicated branch. Maintain GitHub issues, milestones, PRs and docs. Close work only after verification and Lance's final approval.
+- `docs/PROJECT_BRIEF.md`: product scope, visitor journeys, content and approved decisions.
+- `docs/DESIGN_SYSTEM.md`: Figma frame links, colors, typography and visual rules.
+- `docs/INTERACTION_SPEC.md`: camera, execution signals, cursor repulsion, history and accessibility.
+- `docs/ARCHITECTURE.md`: technical boundaries, setup, dependencies and references.
+- `docs/ROADMAP.md`: current milestone and acceptance criteria.
+- `docs/DECISIONS.md`: decision log and handoff record.
+- Read `docs/DEVELOPER_HANDOFF.md` before work and update it at the end of every approved development milestone with changes, commands, results, blockers, approvals and next steps.
+
+## Working rules
+- Treat Figma V.01 as the visual reference and these docs as the behavior reference. If there is a material conflict, explain it and ask before changing the approved design or architecture.
+- Inspect the existing code and package versions first. Use official library docs for APIs. Reuse React Flow, GSAP and existing components; avoid redundant packages and infrastructure.
+- Plan small changes, implement only the requested milestone, and keep code typed, modular and accessible. Never redesign unrelated sections.
+- Use Inter, neutral black, restrained Digital Blue and meaningful motion. No space theme, generic AI gradients, or identical cards for every node.
+- Never invent personal statistics, credentials, testimonials, results or real project data. Clearly mark demo content and placeholders.
+- Keep real secrets server-side, never commit them, and never expose n8n credentials or webhook secrets in client code. No live contact submission until approved and tested.
+- Run available lint, type checks and build after changes; report actual results and anything not tested. Do not claim a visual test was performed unless it was.
+- Keep this file concise. Record material decisions in `docs/DECISIONS.md` and update the milestone in `docs/ROADMAP.md` after work. Do not silently change approved requirements.
+- If the Figma integration is unavailable, report that and use the written specification; do not pretend to have inspected the design.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

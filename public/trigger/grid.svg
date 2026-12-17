@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Canvas grid" clip-path="url(#clip0_0_7)">
+<path id="Vector" d="M1440 0H0V900H1440V0Z" fill="url(#pattern0_0_7)"/>
+</g>
+<defs>
+<clipPath id="clip0_0_7">
+<rect width="1440" height="900" fill="white"/>
+</clipPath>
+<pattern id="pattern0_0_7" patternUnits="userSpaceOnUse" patternTransform="matrix(24 0 0 24 0 0)" preserveAspectRatio="none" viewBox="0 0 24 24" width="1" height="1">
+<g id="pattern0_0_7_inner">
+<g id="Frame">
+<path id="Vector_2" d="M2 2.75C2.41421 2.75 2.75 2.41421 2.75 2C2.75 1.58579 2.41421 1.25 2 1.25C1.58579 1.25 1.25 1.58579 1.25 2C1.25 2.41421 1.58579 2.75 2 2.75Z" fill="#282828"/>
+</g>
+</g>
+</pattern></defs>
+</svg>

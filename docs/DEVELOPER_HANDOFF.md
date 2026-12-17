@@ -1,0 +1,142 @@
+# Developer handoff
+
+The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
+
+## 2026-12-17 | Initial M0 and M1A submission
+
+**Status** — [PR #30](https://github.com/lncekent/lance-automation/pull/30) targets `main` from `feature/m1a-visual-foundation`. The Project Manager authorized publication for independent QA. Issues #1–5 remain open. No merge, final acceptance or M1B work is included.
+
+### Scope and evidence
+
+| Issue | Submitted work and verification |
+|---|---|
+| [#1](https://github.com/lncekent/lance-automation/issues/1) | Commit `6c9cffe` records the approved dependencies in the manifest and lockfile. All 14 installed direct versions match. Development and production each returned HTTP 200 for the Trigger and the matching `/trigger/grid.svg`. |
+| [#2](https://github.com/lncekent/lance-automation/issues/2) | Reviewed the dependency changes, source, project docs, templates, Inter license and assets. The publication set excludes environment files, generated builds and local browser profiles. No credentials or private data were identified. |
+| [#3](https://github.com/lncekent/lance-automation/issues/3) | Commit `a0d54d9` supplies local Inter, theme tokens and the responsive preview. The restricted build passed. The M1A browser check measured 7.72:1 for secondary text on the canvas. |
+| [#4](https://github.com/lncekent/lance-automation/issues/4) | Reviewed six original Chrome captures, including [desktop](screenshots/m1a/trigger-1440x900.png), [mobile](screenshots/m1a/trigger-390x844.png) and [short landscape](screenshots/m1a/trigger-568x320.png). All six are in the [screenshot directory](screenshots/m1a/). |
+| [#5](https://github.com/lncekent/lance-automation/issues/5) | The static preview uses named, focusable buttons with unavailable states and an accessible description. The original Chrome keyboard, accessibility tree and reduced-motion checks are recorded below. |
+
+### Submission checks
+
+- `npm.cmd ls --depth=0`, lockfile comparison, `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false` and `npm.cmd run build` passed. Next.js generated 4/4 static pages.
+- Used Node fetch against the existing development server and a temporary `next start` server. Verified the heading metadata, disabled action and grid response. Stopped only the temporary server.
+- Reviewed Git status, branch history, diffs and the five issue descriptions with Git and GitHub CLI. Checked file paths and contents for sensitive data, inspected PNG dimensions and metadata, and ran `git diff --check`. Git reported Windows line-ending advisories.
+- Published on the existing feature branch with `git push --set-upstream` and opened the PR with `gh pr create`. The submission adds project guidance, GitHub templates, verification history and screenshots alongside the implementation.
+
+**Limitations and next action** — This submission reuses the original eight-viewport Chrome run. It does not add a fresh browser run, physical-device testing, another browser engine or a screen-reader session. The starter favicon remains. Execute workflow and Skip intro are intentionally unavailable. Await independent QA and Lance's decision before closing issues or merging.
+
+## 2026-12-17 | GitHub roadmap and issue reconciliation
+
+**Status** — Created and verified [nine milestones](https://github.com/lncekent/lance-automation/milestones) and [29 issues](https://github.com/lncekent/lance-automation/issues) covering M0–M4. M1 tracks the integrated journey. M1A–M1D hold the individual prototype tasks. The [roadmap](ROADMAP.md) links each phase to GitHub.
+
+- The initial GitHub CLI inventory included open and closed records. It returned no milestones, issues or PRs. After creation, all 29 distinct issues were open and assigned to the intended milestone. Each has an objective, requirements, unchecked criteria and Figma references.
+- Issues #1–5 capture existing M0 and M1A evidence and the unpublished baseline. The local Trigger is a static preview. No final acceptance record was found, so no tasks or milestones were closed. Issue #6 covers the future integrated journey. M1B implementation has not started.
+- Updated `AGENTS.md`, both GitHub templates, `docs/COLLABORATION.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md` and this handoff locally. Codex maintains GitHub issues, milestones, PRs and documentation. ChatGPT independently reviews the repository. Lance retains final approval.
+
+**Verification** — Used `gh repo view` and `gh api` to inspect repository contents and branches, create milestones and issues, then compare all published titles, descriptions, issue bodies, assignments and states with the planned records. All matched. `npm.cmd ls --depth=0` found 14 direct dependencies. `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` and `git diff --check` passed. The build generated 4/4 static pages. Git reported Windows line-ending advisories. No new browser or Figma inspection was performed. Frame links came from `docs/DESIGN_SYSTEM.md`.
+
+**Review limitation and next action** — GitHub has the backlog, but only the starter commit `a7e12ef` is available on the remote branch. The implementation, templates and project docs remain local on `feature/m1a-visual-foundation`. Obtain authorization to publish the reviewed changes and open a PR referencing #1–5 for independent QA. No application edits, commits, pushes, PRs or merges occurred in this task.
+
+## 2026-12-17 | GitHub collaboration setup after Milestone 1A
+
+**Status** — Local protocol and templates prepared. The static Trigger, local Inter font and SVG assets remain in the working tree. Execute workflow and Skip intro remain unavailable. Milestone 1B has not started.
+
+### Repository and changes
+
+- At inspection, `feature/m1a-visual-foundation` was already checked out with no upstream. It shared the single starter commit `a7e12ef` with `main` and `origin/main`. Six tracked files were modified, 14 files were untracked and nothing was staged. The branch name alone does not save uncommitted work.
+- GitHub CLI confirmed access to the public repository `lncekent/lance-automation` with Issues enabled. The only remote branch was `main`. GitHub reported it unprotected. No open issues or PRs were found at inspection.
+- Added [COLLABORATION.md](COLLABORATION.md), the [feature issue template](../.github/ISSUE_TEMPLATE/feature.md) and the [PR template](../.github/PULL_REQUEST_TEMPLATE.md). Updated `AGENTS.md`, [ROADMAP.md](ROADMAP.md), [DECISIONS.md](DECISIONS.md) and this handoff. No application, dependency or configuration changes.
+
+### Commands and verification
+
+| Check | Actual result |
+|---|---|
+| `git status --short --branch -uall`, `git branch -avv`, `git remote -v`, `git log --all --oneline --decorate --graph`, `git diff --stat`, `git diff --cached --stat` | Confirmed branch, remote, history and unstaged work. No branch switch or index changes. |
+| `gh --version`, `gh auth status --hostname github.com`, `gh repo view`, `gh api repos/lncekent/lance-automation/branches`, `gh issue list`, `gh pr list` | CLI 2.107.0. The restricted environment blocked the initial connection. Read-only network retry verified authentication and administrator access. No remote writes. |
+| `npm.cmd ls --depth=0`, `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` | All 14 direct dependencies present. Lint, type checking and build passed. Next.js generated 4/4 static pages. |
+| `git diff --check`, local template and link checks, SHA-256 comparison | Checked tracked whitespace, new Markdown files, local references and preservation of existing application files, assets and package files. Git reported line-ending advisories. |
+
+The eight-viewport Chrome results below are from the original Milestone 1A verification. No new browser or Figma comparison was performed for this documentation change. GitHub template rendering and remote write access remain untested.
+
+### Concerns, approval and next action
+
+Milestone 1A has no committed or remote copy in this repository. Review the proposed public files, including Figma links and assets, before publication. The collaboration rules are documented locally. GitHub will offer the templates once they reach the default branch.
+
+**Proposed for Lance's approval** — Create a retrospective Milestone 1A issue, commit the existing foundation and collaboration setup in reviewable groups on the current branch, push it with an upstream and open a linked PR targeting `main`. Use the local template text for this first issue and PR. Await QA and Lance's final review. Merge and Milestone 1B require separate authorization.
+
+## 2026-12-17 | Milestone 1A · Visual foundation
+
+**Status** — The responsive Trigger presentation is complete. The page is a static preview. Execute workflow and the desktop Skip intro control are focusable and marked unavailable until navigation is implemented. No workflow, camera, cursor repulsion or animation runs.
+
+### Changes and files affected
+
+- `app/layout.tsx`, `app/fonts/InterVariable.woff2`, `app/fonts/LICENSE.txt` — Updated metadata and bundled [Inter](https://rsms.me/inter/) with its license through `next/font/local`.
+- `app/globals.css` — Added V.01 color and typography tokens, dark canvas and visible focus. The tagline uses the secondary text color for contrast.
+- `app/page.tsx`, `app/page.module.css`, `public/trigger/` — Replaced the starter page with the responsive Trigger and four local Figma SVGs for the grids and rings. Compact layouts follow the mobile frame. Short landscape layouts use tighter spacing to keep the action visible.
+- `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md` and this handoff — Recorded implementation, checks and the next approval boundary.
+
+### Commands and results
+
+| Command or check | Result |
+|---|---|
+| `npm.cmd ls --depth=0`, Git status and SHA-256 checks | All 14 direct packages present. Package manifest and lockfile unchanged from Milestone 0. |
+| Figma MCP design context and screenshots, `curl.exe -fsSL` downloads | Reviewed frames 01, 13 and 15. Verified nonempty local SVGs, font and license. |
+| `npm.cmd run lint` | Passed without diagnostics. |
+| `.\node_modules\.bin\tsc.cmd --noEmit --incremental false` | Passed without diagnostics. |
+| `npm.cmd run build` | Passed in the restricted environment. Generated 4/4 static pages without Google Fonts access. |
+| `node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3012` and headless Chrome 158 | All eight emulated viewports fit without scrolling. No observed runtime exceptions or HTTP errors. The test server was stopped. |
+| `git diff --check` | Passed with Windows line-ending advisories. No staging or commits. |
+
+Compared Chrome screenshots with the desktop (1440×900) and mobile (390×844) Figma references. The first headline line measured 635px and 284px respectively. The desktop outer ring measured 134px and the mobile action measured 80px. Also checked 320×568, 568×320, 844×390, 768×1024, 1280×720 and 1920×1080. Corrected initial landscape overflow and verified 24px dot spacing across grid boundaries.
+
+Chrome confirmed Inter loaded, the heading and button names were exposed, disabled descriptions were present and Tab produced a visible 2px focus outline. No active animations were detected with normal or reduced-motion preferences. Calculated contrast on the canvas was 18.92:1 for primary text and 7.72:1 for secondary text. The trigger glyph measured 4.94:1 against Digital Blue.
+
+### Concerns, approvals and recommended next action
+
+No blocking issues for review. Browser checks used desktop Chrome emulation. Physical devices, other browser engines and screen-reader sessions remain untested. The static grid uses the supplied SVGs. Canvas 2D is reserved for the later interactive grid. The starter favicon remains pending an approved brand asset.
+
+Await Project Manager approval for Milestone 1B before implementing the spatial workspace and connecting controls. A baseline commit remains separately subject to authorization.
+
+## 2026-12-17 | Milestone 0 · Local foundation
+
+**Status** — Authorized verification and documentation are complete. The existing Next.js starter runs in development and production. Milestone 1A has not started.
+
+### Changes and files affected
+
+| File | Change |
+|---|---|
+| `AGENTS.md` | Added the requirement to read and update this handoff. |
+| `docs/ARCHITECTURE.md` | Documented the root-level layout, PowerShell setup, verification commands and approved responsibilities. |
+| `docs/ROADMAP.md` | Recorded verified work and separated the pending commit and Milestone 1A approval. |
+| `docs/DECISIONS.md` | Recorded engineering decisions and distinguished future architecture from implemented work. |
+| `docs/DEVELOPER_HANDOFF.md` | Created the shared milestone record. |
+
+The initial working tree on `main` already contained changes to `AGENTS.md`, `package.json` and `package-lock.json`, plus six untracked documents. The package changes added React Flow, GSAP and its React integration. No dependencies were installed. Application code, configuration, assets, package files and the three design, interaction and product documents were left intact. No staging, commit, push or merge occurred.
+
+### Commands and verification
+
+| Command or check | Actual result |
+|---|---|
+| `node --version`, `npm.cmd --version`, `git --version` | Node.js 26.13.1, npm 11.20.0 and Git 2.56.1.windows.1. |
+| `npm.cmd ls --depth=0` and a Node comparison of installed package versions with `package-lock.json` | Passed. All 14 direct dependencies matched. |
+| `git --no-optional-locks status --short --branch --untracked-files=all`, `git diff`, `git diff --cached --stat` | Reviewed the existing changes. No staged changes. |
+| `git diff --check` and Node checks for SHA-256 hashes, local documentation links and whitespace | Passed. The package files and three untouched specifications matched their initial hashes. The original `AGENTS.md` content matched after excluding the new instruction. Git reported LF-to-CRLF advisories. |
+| `npm.cmd run dev -- --hostname 127.0.0.1 --port 3010` | Next.js started with Turbopack. HTTP checks passed. |
+| `npm.cmd run lint` | ESLint exited 0 without diagnostics. |
+| `.\node_modules\.bin\tsc.cmd --noEmit --incremental false` | TypeScript exited 0 without diagnostics. |
+| `npm.cmd run build` | The restricted run could not fetch Geist and Geist Mono. The same command with network access exited 0, generated 4/4 static pages and listed `/` and `/_not-found` as static routes. |
+| `node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3011` | The production server started and passed the same HTTP checks. Both local test servers were stopped. |
+
+Node `fetch` requests returned HTTP 200 for `/` and `/next.svg` on both servers. Checks confirmed the starter title, heading text and SVG markup. The first development assertion expected continuous raw text. Inspecting the response showed inline markup around `page.tsx`. The corrected check compared text with tags removed and passed without changing the app.
+
+Verified versions include Next.js 16.5.2, React and React DOM 19.3.1, TypeScript 5.9.3, Tailwind CSS and its Turbopack loader 4.3.3, React Flow 13.1.0, GSAP 3.15.1, `@gsap/react` 2.1.2 and ESLint 10.17.0.
+
+### Technical concerns and test limits
+
+- No unresolved local setup blocker. Cold builds need Google Fonts access while the starter uses `next/font/google`. Check font availability again when introducing Inter.
+- `next dev` appended managed instructions to `AGENTS.md`. The generated additions from this run were removed to preserve the existing project guidance. They may return on a later run.
+- Verification covered the installed workspace and HTTP responses. No clean reinstall, browser visual comparison, accessibility, responsive layout or reduced-motion testing was performed. There is no automated test script. The earlier Figma review covered Trigger, Meet Lance and Workspace Overview.
+
+### Decisions and recommended next action
+
+The Project Manager can review this evidence and authorize Milestone 1A separately. Its scope is the V.01 visual foundation, Inter, theme tokens, static grid and responsive Trigger presentation, with keyboard access, contrast and reduced motion considered from the start. The baseline commit also requires explicit authorization. No Git action or feature work is pending execution automatically.
