@@ -26,7 +26,7 @@ function trackTabStops(element: HTMLElement | null) {
 
 export function PortfolioNode({ data }: NodeProps<WorkspaceNode>) {
   const go = useContext(Navigate);
-  const { destination: id, active, vertical } = data;
+  const { destination: id, active, vertical, visited } = data;
   const { name, label, detail } = destinations[id];
   const focused = active && id !== "trigger";
   const panel = useRef<HTMLElement>(null);
@@ -65,8 +65,9 @@ export function PortfolioNode({ data }: NodeProps<WorkspaceNode>) {
           className={id === "trigger" ? styles.bolt : styles.card}
           onClick={() => go(id)}
           ref={trackTabStops}
-          aria-label={id === "switch" ? "Explore via Switch" : name}
+          aria-label={(id === "switch" ? "Explore via Switch" : name) + (visited ? ", visited" : "")}
         >
+          {visited && <span aria-hidden="true" className={styles.check}>✓</span>}
           {id === "trigger" ? <span>ϟ</span> : (
             <span className={styles.summary}>
               <span>{label}</span>

@@ -14,16 +14,17 @@ export type Size = { width: number; height: number };
 export type WorkspaceNode = Node<{
   destination: Destination;
   active: boolean;
+  visited?: boolean;
   vertical: boolean;
 }, "portfolio">;
 
-function connect(source: Destination, target: Destination): Edge {
+function connect(source: Destination, target: Destination) {
   return {
     id: source + "-" + target,
     source,
     target,
-    style: { stroke: "var(--color-signal)", strokeWidth: "var(--connection-width, 2)" },
-  };
+    type: "signal",
+  } satisfies Edge;
 }
 
 export const connections = [
@@ -32,6 +33,27 @@ export const connections = [
   connect("switch", "about"),
   connect("switch", "projects"),
 ];
+
+// Each destination has a single parent in this workflow. Follow incoming
+// edges so the route is identical in the horizontal and vertical layouts.
+export function routeTo(destination: Destination) {
+  const route = new Set<string>();
+  let node = destination;
+  while (node !== "trigger") {
+    const incoming = connections.find(edge => edge.target === node);
+    if (!incoming || route.has(incoming.id)) break;
+    route.add(incoming.id);
+    node = incoming.source;
+  }
+  return route;
+}
+
+// Only adjacent moves have a physical edge to animate.
+export function connectionBetween(from: View, to: View) {
+  return connections.find(({ source, target }) =>
+    (source === from && target === to) || (target === from && source === to)
+  );
+}
 
 // Each anchor stays fixed when its card expands. Mobile follows a vertical path.
 const horizontal = {
@@ -105,5 +127,9 @@ export function layout(view: View, size: Size) {
     bounds, frame.width, frame.height - inset, minZoom, limit, overview ? "4%" : 0,
   );
   viewport.y += inset;
-  return { nodes, viewport };
+  // Hand off the activation composition to the same two anchors in React Flow.
+  const launch = view === "meet" ? getViewportForBounds({
+    x: 0, y: 0, width: anchors.meet[0] || 1, height: anchors.meet[1] || 1,
+  }, size.width, size.height, minZoom, 1, "18%") : undefined;
+  return { nodes, viewport, launch };
 }

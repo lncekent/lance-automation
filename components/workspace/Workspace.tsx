@@ -1,105 +1,83 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { MiniMap, ReactFlow, type ReactFlowInstance, type Viewport } from "@xyflow/react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { MiniMap, ReactFlow, type ReactFlowInstance, type Edge } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { connections, destinations, layout, maxZoom, minZoom, type Size, type View, type WorkspaceNode } from "@/lib/workspace/graph";
+import { connections, destinations, maxZoom, minZoom, routeTo, type Size, type WorkspaceNode } from "@/lib/workspace/graph";
 import { Navigate, PortfolioNode } from "@/components/nodes/PortfolioNode";
 import { Trigger } from "@/components/nodes/Trigger";
+import { SignalEdge } from "@/components/motion/SignalEdge";
+import { DotGrid } from "@/components/motion/DotGrid";
+import { useJourney } from "./useJourney";
 import styles from "./Workspace.module.css";
 
 const nodeTypes = { portfolio: PortfolioNode };
-type Snapshot = { view: View; viewport: Viewport; size: Size };
-type Target = { view: View; restore?: Snapshot; immediate?: boolean };
+const edgeTypes = { signal: SignalEdge };
 
 export function Workspace() {
   const canvas = useRef<HTMLDivElement>(null);
   const [flow, setFlow] = useState<ReactFlowInstance<WorkspaceNode>>();
   const [size, setSize] = useState<Size>({ width: 1440, height: 720 });
-  const [target, setTarget] = useState<Target>({ view: "trigger" });
-  const [history, setHistory] = useState<Snapshot[]>([]);
-  const { view } = target;
+  const { graph, view, handoff, visited, routeEnd, navigate, interrupt, back, canGoBack } =
+    useJourney(flow, size, canvas);
   const intro = view === "trigger";
   const overview = view === "overview";
-  const graph = useMemo(() => layout(view, size), [view, size]);
+  const nodes = useMemo(() => graph.nodes.map(node => ({
+    ...node, data: { ...node.data, visited: visited.has(node.id) },
+  })), [graph, visited]);
+  const edges = useMemo(() => {
+    const route = routeTo(routeEnd);
+    return connections.map((edge): Edge => ({
+      ...edge,
+      style: route.has(edge.id)
+        ? { stroke: "var(--color-accent)", strokeWidth: overview ? 9 : 3 }
+        : undefined,
+    }));
+  }, [overview, routeEnd]);
 
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      if (width && height) setSize({ width, height });
+      if (width && height) setSize(current =>
+        current.width === width && current.height === height ? current : { width, height });
     });
     observer.observe(canvas.current!);
     return () => observer.disconnect();
   }, []);
 
-  const navigate = useCallback((next: View, immediate = false) => {
-    if (flow) {
-      const viewport = flow.getViewport();
-      const framed = graph.viewport;
-      if (next !== view || viewport.x !== framed.x || viewport.y !== framed.y || viewport.zoom !== framed.zoom) {
-        setHistory(previous => [...previous, { view, size, viewport }]);
-      }
-    }
-    setTarget({ view: next, immediate });
-  }, [flow, graph, size, view]);
-
-  function back() {
-    const restore = history.at(-1);
-    if (!restore) return;
-    setHistory(history.slice(0, -1));
-    setTarget({ view: restore.view, restore, immediate: true });
-  }
-
-  const previousTarget = useRef(target);
-  useLayoutEffect(() => {
-    if (!flow) return;
-    const changed = previousTarget.current !== target;
-    previousTarget.current = target;
-    const { restore } = target;
-    const sameSize = restore?.size.width === size.width && restore.size.height === size.height;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const destination = sameSize ? restore.viewport : graph.viewport;
-    const duration = changed && !intro && !target.immediate && !motion.matches ? 450 : 0;
-    const movement = flow.setViewport(destination, { duration });
-    // A preference change during travel should finish the current move only.
-    const finish = () => void flow.setViewport(destination, { duration: 0 });
-    const detach = () => motion.removeEventListener("change", finish);
-    if (duration) {
-      motion.addEventListener("change", finish, { once: true });
-      void movement.finally(detach);
-    }
-    if (changed) {
-      // Prevent native focus scrolling from shifting React Flow's viewport.
-      const frame = requestAnimationFrame(() => {
-        document.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
-      });
-      return () => {
-        cancelAnimationFrame(frame);
-        detach();
-      };
-    }
-  }, [flow, graph, intro, size, target]);
-
   return (
     <Navigate.Provider value={navigate}>
-      {intro && <Trigger enter={(skip) => navigate("meet", skip)} />}
-      <div className={styles.workspace} inert={intro} aria-hidden={intro}>
+      <DotGrid />
+      {(intro || handoff) && <Trigger departing={handoff} enter={(skip) => navigate("meet", skip)} />}
+      <div className={styles.workspace} inert={intro} aria-hidden={intro}
+        onFocusCapture={event => {
+          if (event.target instanceof HTMLButtonElement) interrupt();
+        }}
+      >
         <header className={styles.header}>
           <div className={styles.brand}>lance automation.<small>Portfolio / V.01</small></div>
           <button type="button" onClick={() => navigate("overview")}>Quick access</button>
           <button type="button" disabled title="Contact is unavailable in this preview">Contact</button>
         </header>
 
-        <main className={styles.canvas} ref={canvas} data-view={view} aria-label="Portfolio workspace">
+        <main className={styles.canvas} ref={canvas} data-view={view} data-launching={handoff || undefined}
+          aria-label="Portfolio workspace"
+          onWheelCapture={interrupt}
+          onPointerDownCapture={event => {
+            if (!(event.target as Element).closest("button")) interrupt();
+          }}
+        >
           {overview && (
             <div className={styles.heading}>
               <p>Workspace / Overview</p>
               <h1 tabIndex={-1}>See the bigger picture.</h1>
+              <span className="sr-only">Current route ends at {destinations[routeEnd].name}.</span>
             </div>
           )}
           <ReactFlow<WorkspaceNode>
-            nodes={graph.nodes}
-            edges={connections}
+            nodes={nodes}
+            edges={edges}
+            edgeTypes={edgeTypes}
             nodeTypes={nodeTypes}
             onInit={setFlow}
             defaultViewport={graph.viewport}
@@ -117,7 +95,7 @@ export function Workspace() {
             panActivationKeyCode={null}
             zoomOnDoubleClick={false}
             forceColorMode="dark"
-            attributionPosition="bottom-left"
+            proOptions={{ hideAttribution: true }}
           >
             <MiniMap
               position={overview ? "top-right" : "bottom-right"}
@@ -138,11 +116,11 @@ export function Workspace() {
           <p role="status">{overview ? "Overview / Explore any node" :
             view === "switch" ? "Condition / Awaiting input" : "Execution active / " + destinations[view].name}</p>
           <nav aria-label="Workspace controls">
-            <button type="button" onClick={back} disabled={!history.length}>Back</button>
+            <button type="button" onClick={back} disabled={!canGoBack}>Back</button>
             <button type="button" onClick={() => navigate("meet")}>Home</button>
             <button type="button" onClick={() => navigate("overview")}>Fit view</button>
-            <button type="button" onClick={() => flow?.zoomOut({ duration: 0 })} aria-label="Zoom out">−</button>
-            <button type="button" onClick={() => flow?.zoomIn({ duration: 0 })} aria-label="Zoom in">+</button>
+            <button type="button" onClick={() => { interrupt(); void flow?.zoomOut({ duration: 0 }); }} aria-label="Zoom out">−</button>
+            <button type="button" onClick={() => { interrupt(); void flow?.zoomIn({ duration: 0 }); }} aria-label="Zoom in">+</button>
           </nav>
         </footer>
       </div>

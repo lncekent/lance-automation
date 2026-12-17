@@ -1,0 +1,4 @@
+.connection {
+  --xy-edge-stroke: var(--color-line);
+  --xy-edge-stroke-width: var(--connection-width, 2);
+}
