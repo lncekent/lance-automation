@@ -2,6 +2,30 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-17 | M1C execution and motion
+
+**Status** — Implemented on `feature/m1c-execution-motion` from synchronized `main` at `221867f`. Ready for independent QA. M1C, Issues #11–13 and integrated M1 remain open. Lance has authorized submission only.
+
+| Issue | Implementation and verification |
+|---|---|
+| [#11](https://github.com/lncekent/lance-automation/issues/11) | GSAP pulses the Trigger, routes the signal and reveals content. React Flow owns camera travel. Inspected [desktop activation](screenshots/m1c/activation-1440x900.png) and both branch paths. Only the executing connection turned blue. Idle edges returned to neutral. Skip, Continue and reduced motion bypassed travel. |
+| [#12](https://github.com/lncekent/lance-automation/issues/12) | Changed destinations rapidly and interrupted travel with drag, zoom and keyboard focus. Abandoned branches received no visit or stale focus. Both completed branches produced five checkmarks and four traversed edges. Reload cleared history. See [mobile history](screenshots/m1c/history-390x844.png) after a single branch. |
+| [#13](https://github.com/lncekent/lance-automation/issues/13) | Sampled canvas drawing near a mouse pointer and verified local displacement, settling, idle shutdown, simulated visibility changes and static touch and reduced-motion fallbacks. At 1440×900 and emulated DPR 3 the buffer was capped at 2880×1800. Repeated entry, resize, Back and reload checks showed one canvas and one pointer listener. |
+
+### Files and checks
+
+- Updated the Trigger, workspace and node components and styles, `lib/workspace/graph.ts` and `app/page.module.css`. Added `components/workspace/useJourney.ts` and `components/motion/`. Updated README, architecture, decisions, roadmap and this handoff. Only the two selected screenshots are included. Additional local captures are ignored under `.qa/m1c/`. No dependency changes.
+- Reviewed Issues #11–13 and Figma V.01. The relevant frames supplied layout references without exported animation tracks. Timings follow the interaction specification. The intro targets 1.35 seconds of activation plus 780 ms of camera travel. Adjacent paths use 640 ms and direct jumps use 450 ms.
+- `npm.cmd ls --depth=0`, `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` (4/4 static pages) and `git diff --check` passed.
+- Used Chrome DevTools Protocol against development and `next start --hostname 127.0.0.1 --port 3012`. Production regression checks covered 1440×900, 1024×768, 390×844, 320×568 and 568×320. Verified keyboard entry, accessible names, touch scrolling, read-only graph behavior, fit, minimap, saved camera restoration and switching reduced motion on mid-transition. No browser warnings or errors in the final production runs.
+- Initial checks caught SVG replacement interrupting the signal and a DPR change without resize. The signal now reads progress from the persistent canvas. The grid checks DPR at the next mouse input. Retests passed.
+
+### Review notes
+
+The Next.js development indicator intercepted Back at 320×568. Hit testing identified the development overlay. The same control worked in production at that size. Real touch hardware, screen readers and other browser engines remain untested. GitHub’s aggregate counters still showed stale totals for the closed milestones when queried. The nine issue records each showed closed status and two checked criteria.
+
+**Next action** — Review the M1C PR against #11–13. Merge, issue closure and M1D require Lance’s approval.
+
 ## 2026-12-17 | M0, M1A and M1B final acceptance
 
 Lance confirmed final acceptance following independent QA. Merged [PR #31](https://github.com/lncekent/lance-automation/pull/31) at `221867f` with `gh pr merge --match-head-commit` and fast-forwarded local `main` to `origin/main`. Updated all nine issue checklists and closed #1–5 and #7–10 as completed. Verified the individual GitHub issue states and closed milestones M0, M1A and M1B. Integrated M1 and #6 remain open. No history was rewritten.

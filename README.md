@@ -2,13 +2,15 @@
 
 Lance Automation is Lance’s AI automation portfolio. The planned experience turns portfolio navigation into a workflow. Visitors start with a trigger, meet Lance, then follow a branch to projects, background, posts, achievements or contact. They can also jump directly to a section.
 
-**Current preview · M1B spatial engine**
+**Current preview · M1C execution and motion**
 
 Choose **Execute workflow** to meet Lance or **Skip intro** to arrive immediately. Select **Curiosity detected** to explore sample Projects and About Me branches. **Quick access** and **Fit view** show all five connected nodes, including the opening Trigger. **Home** returns to Meet Lance and **Back** restores the previous view.
 
-The workspace supports keyboard navigation, panning, zooming and a desktop minimap. The portrait, counts and sample content are placeholders. Contact is disabled. Execution signals and cursor-responsive dots are planned for M1C.
+The blue signal follows the selected connection. Checkmarks and dashed paths show completed visits until the page reloads. Choose another destination, pan or zoom to interrupt travel. Reduced motion skips the animated sequence. The dot grid responds locally to mouse movement and stays static on touch and reduced motion.
 
-[Desktop overview](docs/screenshots/m1b/overview.png) · [Mobile Meet Lance](docs/screenshots/m1b/meet-mobile.png) · [Roadmap](docs/ROADMAP.md)
+The portrait, counts and sample content are placeholders. Contact is disabled.
+
+[Desktop activation](docs/screenshots/m1c/activation-1440x900.png) · [Mobile history](docs/screenshots/m1c/history-390x844.png) · [Roadmap](docs/ROADMAP.md)
 
 ## Run locally
 
@@ -42,8 +44,8 @@ After a successful build, use `npm.cmd run start` to preview the production buil
 | Next.js App Router, React and strict TypeScript | The root-level `app/` directory contains the page, layout and metadata. |
 | Tailwind CSS and CSS Modules | Shared theme tokens and responsive layouts. Inter is bundled locally through `next/font/local`. |
 | React Flow (`@xyflow/react`) | Owns the read-only graph, camera, pan, zoom and minimap. |
-| GSAP and `@gsap/react` | Installed for the planned execution signals and content reveals. |
-| Canvas 2D | Planned for pointer-responsive dots, with a static fallback for touch and reduced motion. |
+| GSAP and `@gsap/react` | Sequence the trigger pulse, connection signal and content reveals. |
+| Canvas 2D | Draws displaced dots over a static SVG grid. |
 | n8n | Planned for server-side contact automation in a later milestone. |
 
 ## Project documentation

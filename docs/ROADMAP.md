@@ -41,12 +41,14 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 - [x] #10 Fit the overview, show a desktop minimap, and provide Quick access, Home, Back and zoom controls.
 - [x] Run lint, type checking, production build and targeted Chrome checks. See [M1B evidence](DEVELOPER_HANDOFF.md).
 
-**Milestone 1C · Execution and motion** is authorized for Issues #11–13. M1D requires separate approval.
+**Milestone 1C · Execution and motion** has passed the local engineering checks below. [Issues #11–13](https://github.com/lncekent/lance-automation/milestone/5) remain open for independent QA and Lance’s approval.
 
-- [ ] Add subtle cursor repulsion with a static touch and reduced-motion fallback.
-- [ ] Signal animation and camera land on Meet Lance without a route reload.
-- [ ] M1C [#11](https://github.com/lncekent/lance-automation/issues/11) keeps inactive connections neutral and highlights only the current execution path in blue. Check both branches and the return to idle.
-- [ ] Visited node and edge states update; repeated clicks cancel/replace motion safely.
+- [x] #11 Sequence the Trigger, signal and camera reveal without a reload. Keep inactive connections neutral and reserve blue for the executing path. Check both branches, Skip, Continue and reduced motion.
+- [x] #12 Replace pending travel on new input. Mark only completed visits and traversals with checkmarks and dashed paths for this session.
+- [x] #13 Displace nearby dots on mouse movement. Restore the static grid on idle, touch, hidden pages and reduced motion.
+
+**Milestone 1D · Accessibility and validation** requires separate authorization.
+
 - [ ] Complete integrated keyboard, mobile, reduced-motion and accessibility regression checks.
 
 ## Later milestones
