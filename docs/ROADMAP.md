@@ -33,7 +33,7 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 - [x] Render the static grid and responsive desktop and mobile Trigger layouts.
 - [x] Check focus, accessible control names, contrast, reduced motion and short landscape sizing.
 
-**Milestone 1B · Spatial engine** is ready for review on `feature/m1b-spatial-engine`. The engineering checks below passed. Independent QA and Lance’s acceptance are pending.
+**Milestone 1B · Spatial engine** is under review in [PR #31](https://github.com/lncekent/lance-automation/pull/31). Independent QA requested accessibility and reduced-motion checks before final acceptance. Lance’s decision is pending.
 
 - [x] #7 Render five connected read-only nodes in one React Flow workspace. Support pan and zoom.
 - [x] #8 Enter Meet Lance by click, Enter or Space. Provide immediate Skip and keyboard access to Switch and Projects.
@@ -45,6 +45,7 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 
 - [ ] Add subtle cursor repulsion with a static touch and reduced-motion fallback.
 - [ ] Signal animation and camera land on Meet Lance without a route reload.
+- [ ] M1C [#11](https://github.com/lncekent/lance-automation/issues/11) keeps inactive connections neutral and highlights only the current execution path in blue. Check both branches and the return to idle.
 - [ ] Visited node and edge states update; repeated clicks cancel/replace motion safely.
 - [ ] Complete integrated keyboard, mobile, reduced-motion and accessibility regression checks.
 

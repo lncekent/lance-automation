@@ -2,6 +2,23 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-17 | M1B independent QA revision
+
+**Status** — [PR #31](https://github.com/lncekent/lance-automation/pull/31) received independent review. Lance requested corrections before acceptance. The revision is limited to accessible canvas navigation, reduced motion and documentation.
+
+- **Free exploration.** The original inactive buttons were hidden from Chrome’s accessibility tree outside Overview. In `components/nodes/PortfolioNode.tsx`, named cards stay available to assistive technology. Intersection observers update tab stops as the canvas moves. Scrollable panels keep actions below the fold reachable. Removed the obsolete overview flag from node data in `lib/workspace/graph.ts`.
+- **Camera.** In `components/workspace/Workspace.tsx`, zoom buttons now request zero duration explicitly. They already moved in a single step in React Flow 13. Enabling reduced motion during a running transition previously allowed it to continue. The transition now completes immediately and releases its listener.
+- **M1C backlog only.** [Issue #11](https://github.com/lncekent/lance-automation/issues/11), the [interaction spec](INTERACTION_SPEC.md) and [roadmap](ROADMAP.md) require neutral inactive connections and blue only on the current execution path. M1B styling and the two review screenshots remain unchanged.
+- **Acceptance check.** Used `gh pr view` and `gh issue view` to inspect PRs #30 and #31 and Issues #1–5. PR #30 was merged. Each issue still explicitly records pending PM acceptance. No separate issue approval was found, so all five remain open and unchanged.
+
+### Verification and next action
+
+- `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` (4/4 static pages) and `git diff --check` passed.
+- Ran temporary headless Chrome checks against `next start --hostname 127.0.0.1 --port 3012`. After panning from Meet Lance, the visible Switch card appeared as a named button in the accessibility tree and responded to Tab and Enter. Offscreen cards left the tab order.
+- Free zoom exposed all four inactive cards as named, tabbable buttons. On mobile, Tab scrolled to the Projects return action. Rechecked graph editing restrictions, camera restoration and five-node fit at 1440×900, 1024×768, 390×844, 320×568 and 568×320. Both production browser runs reported zero console errors or warnings.
+- Traced viewport changes under reduced motion. Execute, Skip, branches, direct links, Home, Back, Fit view, Quick access, Trigger and both zoom buttons each moved in one step. Changing the preference during travel stopped further movement. Wheel zoom, canvas drag, minimap pan and zoom, resize, emulated pinch and touch pan settled without continued movement.
+- Physical devices and screen-reader software remain untested. Chrome accessibility tree inspection and touch emulation were used. Lance’s final acceptance and permission to merge remain pending. M1C has not started.
+
 ## 2026-12-17 | M1B spatial engine
 
 **Status** — Lance authorized the M1B submission from `feature/m1b-spatial-engine`, based on `origin/main` at `44be069` after [PR #30](https://github.com/lncekent/lance-automation/pull/30) merged. Issues #7–10 remain open pending independent QA and Lance’s decision.
