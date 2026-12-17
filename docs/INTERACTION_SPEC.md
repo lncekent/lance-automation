@@ -3,7 +3,7 @@
 ## Main flow
 Trigger -> signal propagation -> camera reveal -> Meet Lance -> Switch -> chosen node. Opening happens in the same canvas environment. No artificial loading screen. Provide skip intro and keyboard activation. Proposed intro duration around 2.2s: immediate response, pulse (0.2s), connection/headline change (0.5s), camera travel (0.8s onward), destination reveal (1.4-2.2s). Treat timings as tuning targets, not rigid requirements.
 
-Keep Execute workflow still at rest. Use the solid blue rounded square with its lightning icon, without decorative rings or a repeating ripple. Brighten the action slightly on hover and show keyboard focus. On activation, retain the click pulse and fade the outgoing composition over the start of React Flow travel. Skip, Continue and reduced motion bypass travel.
+While awaiting input, a single Signal Blue outline expands and fades around Execute workflow every 2.8 seconds. Keep the solid blue square, lightning icon and label still. Omit static rings. Brighten the action slightly on hover and show keyboard focus. Stop the idle pulse on activation and disable it for reduced motion. Retain the click sequence and fade the outgoing composition over the start of React Flow travel. Skip, Continue and reduced motion bypass travel.
 
 ## Navigation and camera
 - Overview: fit all primary nodes to view and show names/relationships.

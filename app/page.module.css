@@ -86,6 +86,7 @@
 }
 
 .trigger {
+  position: relative;
   display: grid;
   place-items: center;
   width: 5rem;
@@ -95,6 +96,24 @@
   color: var(--color-text);
   font-size: 2.5rem;
   font-weight: 500;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro:not([inert]) .trigger::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-signal);
+    border-radius: inherit;
+    pointer-events: none;
+    animation: trigger-pulse 2.8s ease-out infinite;
+  }
+}
+
+@keyframes trigger-pulse {
+  0% { opacity: 0; transform: scale(1); }
+  12% { opacity: 0.55; }
+  76%, 100% { opacity: 0; transform: scale(var(--pulse-scale, 1.4)); }
 }
 
 @media (hover: hover) {
@@ -153,6 +172,7 @@
   }
 
   .trigger {
+    --pulse-scale: 1.72;
     /* Preserve the desktop spacing around the 80px action. */
     margin-block: 27px;
   }

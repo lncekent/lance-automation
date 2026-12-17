@@ -35,4 +35,6 @@
 | 2026-12-17 | Supersede the dashed traversal rule with a solid route to the latest completed destination. Retain cumulative checkmarks separately. | Lance requested a route that retracts on return and follows branch changes. Overview preserves it and direct jumps never confer intermediate visits. | M1C revision pending QA | [#12](https://github.com/lncekent/lance-automation/issues/12) |
 | 2026-12-17 | Supersede the idle ripple and ring treatment. Retain the blue Trigger, hover and click sequence. Hide React Flow attribution with its supported option and distribute the MIT notice. | Apply the final PM refinements while preserving the approved composition and third-party notices. | M1C revision pending QA | [#11](https://github.com/lncekent/lance-automation/issues/11) and [license](../public/react-flow-LICENSE.txt) |
 
+| 2026-12-17 | Restore one animated outline around the idle Trigger. Keep static rings removed. | Lance requested the opening pulse again. The button stays fixed and reduced motion disables the outline. | M1C follow-up pending QA | [#11](https://github.com/lncekent/lance-automation/issues/11) |
+
 Append material decisions here. Record commands, outcomes, concerns and next actions in the shared handoff. M1C merge and M1D require explicit approval.

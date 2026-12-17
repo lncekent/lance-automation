@@ -43,7 +43,7 @@ Inter throughout, preferably via Next.js font optimization. Apple-inspired restr
 
 ## Components
 
-The PM-approved M1C refinement keeps the 80 px rounded-square Trigger and lightning icon from V.01. Omit the static rings and ambient ripple. Retain subtle hover brightness, visible keyboard focus and the click sequence.
+Keep the 80 px rounded-square Trigger and lightning icon from V.01. A single Signal Blue outline pulses around the idle action, with less expansion on compact screens. Omit static rings and disable the pulse for reduced motion. Retain subtle hover brightness, visible keyboard focus and the click sequence.
 
 Use solid gray connections outside the active route. The active route is slightly thicker and Digital Blue. A brighter Signal Blue stroke and moving pulse identify execution. Node checkmarks remain visible on visited branches after their lines turn gray. See the [interaction rules](INTERACTION_SPEC.md#navigation-and-camera).
 

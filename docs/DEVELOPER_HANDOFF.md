@@ -2,6 +2,12 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-17 | M1C opening pulse follow-up
+
+Lance requested the [opening Trigger pulse](screenshots/m1c/trigger-1440x900.png) again for [#11](https://github.com/lncekent/lance-automation/issues/11). A CSS outline in `app/page.module.css` expands and fades every 2.8 seconds while idle. Static rings remain removed. Updated the interaction and design references, architecture, README, roadmap, decision log and desktop capture.
+
+`npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` (4/4 pages) and `git diff --check` passed. Production Chrome checks at 1440×900, 390×844 and 568×320 confirmed stable button bounds, pulse shutdown on execution, restart on Back and reduced-motion suppression. Hover, keyboard activation and Continue passed. No browser warnings or errors. Independent QA and PM approval remain pending on [PR #32](https://github.com/lncekent/lance-automation/pull/32).
+
 ## 2026-12-17 | M1C final interaction refinements
 
 **Status** — Implementation `bff110e` on `feature/m1c-execution-motion` for [PR #32](https://github.com/lncekent/lance-automation/pull/32). Updated the acceptance criteria in [#11](https://github.com/lncekent/lance-automation/issues/11) and [#12](https://github.com/lncekent/lance-automation/issues/12). M1C remains open for independent QA and Lance’s approval.
@@ -9,7 +15,7 @@ The Developer updates this record at the end of each approved development milest
 ### Implementation and evidence
 
 - **Route** — `lib/workspace/graph.ts` follows incoming edges from the last completed destination. `components/workspace/useJourney.ts` keeps that endpoint separate from visits. `Workspace.tsx` uses solid gray and slightly thicker Digital Blue strokes, retains the Signal Blue pulse and includes the endpoint in Overview for assistive technology. In the [mobile Overview](screenshots/m1c/history-390x844.png), both branches are checked and only About Me is active.
-- **Trigger** — Removed ring backgrounds and the idle ripple from `app/page.module.css`. The [desktop Trigger](screenshots/m1c/trigger-1440x900.png) retains the 80 px blue action, lightning icon and spacing. Hover brightens it without moving it. The GSAP click sequence is unchanged.
+- **Trigger** — Removed ring backgrounds and the idle ripple from `app/page.module.css`. The [desktop Trigger](https://github.com/lncekent/lance-automation/blob/70faae00159fcbe3288a0efe60435a1843a44f29/docs/screenshots/m1c/trigger-1440x900.png) retains the 80 px blue action, lightning icon and spacing. Hover brightens it without moving it. The GSAP click sequence is unchanged.
 - **Attribution** — Enabled `proOptions={{ hideAttribution: true }}` in the workspace and removed the obsolete attribution styles from `Workspace.module.css`. Confirmed the element was absent and the production server returned the [MIT notice](../public/react-flow-LICENSE.txt) matching both installed xyflow packages. No dependency changes.
 - Updated README, interaction spec, design system, architecture, roadmap and decisions. Kept one desktop and one mobile reference. Earlier entries link to their original commits. Other captures remain ignored under `.qa/m1c/`.
 
