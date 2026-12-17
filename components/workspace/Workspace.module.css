@@ -97,7 +97,6 @@
 
 .canvas :global(.react-flow) {
   --xy-background-color: transparent;
-  --xy-attribution-background-color: transparent;
 }
 
 .canvas[data-view="overview"] {
@@ -113,10 +112,6 @@
 @keyframes reveal {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-.canvas :global(.react-flow__attribution a) {
-  color: var(--color-secondary);
 }
 
 .canvas :global(.react-flow__handle) {

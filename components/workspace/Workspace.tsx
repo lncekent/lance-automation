@@ -3,7 +3,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MiniMap, ReactFlow, type ReactFlowInstance, type Edge } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { connections, destinations, maxZoom, minZoom, type Size, type WorkspaceNode } from "@/lib/workspace/graph";
+import { connections, destinations, maxZoom, minZoom, routeTo, type Size, type WorkspaceNode } from "@/lib/workspace/graph";
 import { Navigate, PortfolioNode } from "@/components/nodes/PortfolioNode";
 import { Trigger } from "@/components/nodes/Trigger";
 import { SignalEdge } from "@/components/motion/SignalEdge";
@@ -18,19 +18,22 @@ export function Workspace() {
   const canvas = useRef<HTMLDivElement>(null);
   const [flow, setFlow] = useState<ReactFlowInstance<WorkspaceNode>>();
   const [size, setSize] = useState<Size>({ width: 1440, height: 720 });
-  const { graph, view, handoff, visited, traversed, navigate, interrupt, back, canGoBack } =
+  const { graph, view, handoff, visited, routeEnd, navigate, interrupt, back, canGoBack } =
     useJourney(flow, size, canvas);
   const intro = view === "trigger";
   const overview = view === "overview";
   const nodes = useMemo(() => graph.nodes.map(node => ({
     ...node, data: { ...node.data, visited: visited.has(node.id) },
   })), [graph, visited]);
-  const edges = useMemo(() => connections.map((edge): Edge => ({
-    ...edge,
-    style: traversed.has(edge.id)
-      ? { stroke: "var(--color-accent)", strokeDasharray: overview ? "28 18" : "8 6" }
-      : undefined,
-  })), [overview, traversed]);
+  const edges = useMemo(() => {
+    const route = routeTo(routeEnd);
+    return connections.map((edge): Edge => ({
+      ...edge,
+      style: route.has(edge.id)
+        ? { stroke: "var(--color-accent)", strokeWidth: overview ? 9 : 3 }
+        : undefined,
+    }));
+  }, [overview, routeEnd]);
 
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
@@ -68,6 +71,7 @@ export function Workspace() {
             <div className={styles.heading}>
               <p>Workspace / Overview</p>
               <h1 tabIndex={-1}>See the bigger picture.</h1>
+              <span className="sr-only">Current route ends at {destinations[routeEnd].name}.</span>
             </div>
           )}
           <ReactFlow<WorkspaceNode>
@@ -91,7 +95,7 @@ export function Workspace() {
             panActivationKeyCode={null}
             zoomOnDoubleClick={false}
             forceColorMode="dark"
-            attributionPosition="bottom-left"
+            proOptions={{ hideAttribution: true }}
           >
             <MiniMap
               position={overview ? "top-right" : "bottom-right"}

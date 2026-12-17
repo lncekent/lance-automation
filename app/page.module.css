@@ -86,7 +86,6 @@
 }
 
 .trigger {
-  position: relative;
   display: grid;
   place-items: center;
   width: 5rem;
@@ -102,24 +101,6 @@
   .intro:not([inert]) .execute:hover .trigger {
     filter: brightness(1.1);
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .intro:not([inert]) .trigger::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--color-signal);
-    border-radius: 1.125rem;
-    pointer-events: none;
-    animation: ripple 2.8s ease-out infinite;
-  }
-}
-
-@keyframes ripple {
-  0% { opacity: 0; transform: scale(1); }
-  12% { opacity: 0.45; }
-  76%, 100% { opacity: 0; transform: scale(var(--ripple-scale, 1.4)); }
 }
 
 .footer {
@@ -172,15 +153,8 @@
   }
 
   .trigger {
-    --ripple-scale: 1.72;
-    /* The 134px outer ring and 110px inner ring frame the 80px action. */
-    box-sizing: content-box;
-    border: 27px solid transparent;
-    border-radius: calc(1.125rem + 27px);
-    background:
-      url("/trigger/grid-ring-outer.svg") center / auto no-repeat border-box,
-      url("/trigger/grid-ring-inner.svg") center / auto no-repeat border-box,
-      var(--color-accent) padding-box;
+    /* Preserve the desktop spacing around the 80px action. */
+    margin-block: 27px;
   }
 
   .footer {

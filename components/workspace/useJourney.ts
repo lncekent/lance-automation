@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { ReactFlowInstance, Viewport } from "@xyflow/react";
-import { connectionBetween, layout, type Size, type View, type WorkspaceNode } from "@/lib/workspace/graph";
+import { connectionBetween, layout, type Destination, type Size, type View, type WorkspaceNode } from "@/lib/workspace/graph";
 import { animateJourney } from "@/components/motion/journey";
 
 type Snapshot = { view: View; viewport: Viewport; size: Size };
@@ -13,7 +13,7 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
   const [handoff, setHandoff] = useState(false);
   const [history, setHistory] = useState<Snapshot[]>([]);
   const [visited, setVisited] = useState<ReadonlySet<View>>(new Set(["trigger"]));
-  const [traversed, setTraversed] = useState<ReadonlySet<string>>(new Set());
+  const [routeEnd, setRouteEnd] = useState<Destination>("trigger");
   const lastTarget = useRef(start);
   const pending = useRef<Target | null>(null);
   const arrived = useRef(start);
@@ -92,9 +92,9 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
       setHandoff(false);
       arrived.current = target;
       if (view !== "overview") {
+        setRouteEnd(view);
         setVisited(previous => previous.has(view) ? previous : new Set(previous).add(view));
       }
-      if (edge) setTraversed(previous => previous.has(edge.id) ? previous : new Set(previous).add(edge.id));
       document.querySelector<HTMLElement>("h1:not([inert] *)")?.focus({ preventScroll: true });
     }
 
@@ -128,5 +128,5 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
     return cancel;
   }, [canvas, flow, graph, size, target, view]);
 
-  return { graph, view, handoff, visited, traversed, navigate, interrupt, back, canGoBack: history.length > 0 };
+  return { graph, view, handoff, visited, routeEnd, navigate, interrupt, back, canGoBack: history.length > 0 };
 }

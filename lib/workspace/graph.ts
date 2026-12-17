@@ -18,13 +18,13 @@ export type WorkspaceNode = Node<{
   vertical: boolean;
 }, "portfolio">;
 
-function connect(source: Destination, target: Destination): Edge {
+function connect(source: Destination, target: Destination) {
   return {
     id: source + "-" + target,
     source,
     target,
     type: "signal",
-  };
+  } satisfies Edge;
 }
 
 export const connections = [
@@ -34,7 +34,21 @@ export const connections = [
   connect("switch", "projects"),
 ];
 
-// Direct jumps and Overview never imply a visit to an intermediate branch.
+// Each destination has a single parent in this workflow. Follow incoming
+// edges so the route is identical in the horizontal and vertical layouts.
+export function routeTo(destination: Destination) {
+  const route = new Set<string>();
+  let node = destination;
+  while (node !== "trigger") {
+    const incoming = connections.find(edge => edge.target === node);
+    if (!incoming || route.has(incoming.id)) break;
+    route.add(incoming.id);
+    node = incoming.source;
+  }
+  return route;
+}
+
+// Only adjacent moves have a physical edge to animate.
 export function connectionBetween(from: View, to: View) {
   return connections.find(({ source, target }) =>
     (source === from && target === to) || (target === from && source === to)
