@@ -36,7 +36,8 @@ components/workspace/       # React Flow, interruptible navigation, history and 
 components/motion/          # custom signal edge, GSAP timeline and Canvas 2D grid
 components/nodes/           # opening Trigger, graph cards and focused views
 lib/workspace/graph.ts      # typed topology, responsive anchors and framing
-public/trigger/             # Figma desktop and mobile grids and pulse rings
+public/trigger/             # desktop and mobile grids, unused original ring assets
+public/react-flow-LICENSE.txt  # MIT notice served alongside the app
 docs/                       # requirements, decisions, roadmap and handoff
 AGENTS.md                   # repository-wide agent guidance
 next.config.ts              # Turbopack CSS loader and Next.js settings
@@ -56,9 +57,11 @@ React Flow computes the camera with `getViewportForBounds` and applies it with `
 
 `Trigger` scopes the activation sequence with `useGSAP`. Continue and Skip bypass it. `useJourney` pairs a React Flow camera request with a GSAP reveal. The custom edge reads its own signal progress and opacity from the persistent canvas so React Flow can replace an SVG path while measuring nodes. Direct jumps do not imply traversing intermediate nodes.
 
-The idle ripple runs on a CSS pseudo-element until activation. During the first 160 ms of React Flow travel, the inert Trigger fades over the shared grid. Only a completed navigation can record a visit, save a traversed connection or move heading focus. Resize replaces the camera request and finishes the pending trip at the new bounds. A manual interruption clears that pending target and reverts the timeline. A replacement starts from the last completed stop.
+The Trigger stays still until activated. During the first 160 ms of React Flow travel, the inert Trigger fades over the shared grid. Only a completed navigation can record a visit, change the route endpoint or move heading focus. Resize replaces the camera request and finishes the pending trip at the new bounds. A manual interruption clears that pending target and reverts the timeline. A replacement starts from the last completed stop.
 
-Checkmarks and accessible names identify completed nodes. The set of traversed edge IDs controls dashed Digital Blue strokes. The temporary solid Signal Blue overlay can be removed without erasing earlier history. Both sets live in React memory and clear on reload.
+`useJourney` stores the last completed destination separately from the set of visited nodes. Overview leaves this endpoint unchanged. `routeTo` follows each node’s single incoming edge back to Trigger, independent of layout. The resulting edge IDs select the solid Digital Blue route. GSAP temporarily overlays the executing edge in Signal Blue. Direct jumps may highlight unvisited intermediate nodes’ connections. Only actual visits receive checkmarks and accessible visited names.
+
+React Flow hides its visible attribution through [ProOptions](https://reactflow.dev/api-reference/types/pro-options). The identical MIT notice shipped by `@xyflow/react` and `@xyflow/system` is available at [public/react-flow-LICENSE.txt](../public/react-flow-LICENSE.txt). Check it when upgrading either package.
 
 The SVG supplies the resting grid. Canvas 2D tracks the last mouse position and eases offsets within a 120 CSS pixel radius. It retains up to 256 dots with a six-million-pixel backing buffer. Drawing stops at the displaced target or at rest and clears on visibility changes. Touch and reduced motion retain the SVG.
 
@@ -68,7 +71,7 @@ Keep typed content independent of the graph. Introduce shared UI, production con
 - React Flow exclusively controls the viewport and camera, including pan, zoom, fit and focus. Use its nodes, edges, minimap and controls. Import its CSS, size its parent explicitly and disable visitor edits and connection creation.
 - GSAP sequences execution signals and content reveals. Keep viewport transforms under React Flow's control.
 - Canvas 2D draws the non-interactive dot grid. Use a static fallback for touch and reduced motion.
-- Local React state tracks navigation, visited nodes and traversed edges for the session. No additional state library is needed.
+- Local React state tracks navigation, visited nodes and the current route endpoint for the session. No additional state library is needed.
 - Keep browser APIs and interaction inside client components. Preserve server-compatible content, accessible routes and metadata. Plan for readable mobile layouts, keyboard access, visible focus and reduced motion from the first UI milestone.
 - Defer advanced semantic zoom and n8n. No new database, auth, CMS, 3D or paid infrastructure for the initial release.
 

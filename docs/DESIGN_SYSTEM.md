@@ -32,8 +32,8 @@ Official brand: Deep Navy #101828, Digital Blue #2563EB, Soft White #F8FAFC. Web
 | text | #F8FAFC | Primary text |
 | secondary | #A1A1AA | Secondary text |
 | decorative | #71717A | Decorative metadata; check contrast before use as text |
-| accent | #2563EB | Primary actions and dashed completed paths |
-| signal | #60A5FA | Executing connection, pulse, status labels and idle Trigger ripple |
+| accent | #2563EB | Primary actions and the solid current route |
+| signal | #60A5FA | Executing connection, moving pulse and status labels |
 | grid | #383838 | 1 px radius dots on the 24 px grid |
 
 Blue represents action; keep idle states mainly monochrome. Theme tokens must permit future light mode, but do not implement the toggle yet. Verify WCAG contrast, especially small labels and blue buttons.
@@ -42,4 +42,9 @@ Blue represents action; keep idle states mainly monochrome. Theme tokens must pe
 Inter throughout, preferably via Next.js font optimization. Apple-inspired restraint, not an Apple clone. Figma text styles: Display 76/600, Hero 64/600, Heading 36/600, Subheading 24/600, Body 16/400, Label 12/500 (px/weight). Adapt responsively. Some hero compositions use larger display text as a deliberate variation. Use clear hierarchy, whitespace, moderate tight tracking, subtle borders and rounded corners.
 
 ## Components
+
+The PM-approved M1C refinement keeps the 80 px rounded-square Trigger and lightning icon from V.01. Omit the static rings and ambient ripple. Retain subtle hover brightness, visible keyboard focus and the click sequence.
+
+Use solid gray connections outside the active route. The active route is slightly thicker and Digital Blue. A brighter Signal Blue stroke and moving pulse identify execution. Node checkmarks remain visible on visited branches after their lines turn gray. See the [interaction rules](INTERACTION_SPEC.md#navigation-and-camera).
+
 Trigger action, primary/secondary actions, compact workspace controls, node containers, conditional choices, metrics, minimap, inspection panels, state indicators, form fields. Use varied node layouts, not identical rectangles everywhere. No excessive glass, glows, gradients or outer-space scenery. The grid is subtle, not the focal point. Use real logo/portrait assets when supplied. Visual fidelity is evaluated against the Figma frames, not against generic dashboard templates.

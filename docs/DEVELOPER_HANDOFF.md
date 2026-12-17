@@ -2,6 +2,26 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-17 | M1C final interaction refinements
+
+**Status** — Implementation `bff110e` on `feature/m1c-execution-motion` for [PR #32](https://github.com/lncekent/lance-automation/pull/32). Updated the acceptance criteria in [#11](https://github.com/lncekent/lance-automation/issues/11) and [#12](https://github.com/lncekent/lance-automation/issues/12). M1C remains open for independent QA and Lance’s approval.
+
+### Implementation and evidence
+
+- **Route** — `lib/workspace/graph.ts` follows incoming edges from the last completed destination. `components/workspace/useJourney.ts` keeps that endpoint separate from visits. `Workspace.tsx` uses solid gray and slightly thicker Digital Blue strokes, retains the Signal Blue pulse and includes the endpoint in Overview for assistive technology. In the [mobile Overview](screenshots/m1c/history-390x844.png), both branches are checked and only About Me is active.
+- **Trigger** — Removed ring backgrounds and the idle ripple from `app/page.module.css`. The [desktop Trigger](screenshots/m1c/trigger-1440x900.png) retains the 80 px blue action, lightning icon and spacing. Hover brightens it without moving it. The GSAP click sequence is unchanged.
+- **Attribution** — Enabled `proOptions={{ hideAttribution: true }}` in the workspace and removed the obsolete attribution styles from `Workspace.module.css`. Confirmed the element was absent and the production server returned the [MIT notice](../public/react-flow-LICENSE.txt) matching both installed xyflow packages. No dependency changes.
+- Updated README, interaction spec, design system, architecture, roadmap and decisions. Kept one desktop and one mobile reference. Earlier entries link to their original commits. Other captures remain ignored under `.qa/m1c/`.
+
+### Verification
+
+- `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` (4/4 static pages) and `git diff --check` passed.
+- Used Chrome DevTools Protocol against `next start --hostname 127.0.0.1 --port 3012`. Verified forward travel, return to Switch, Back, Home, both branches, direct jumps and Overview. A direct jump to Projects highlighted the logical path without checking Switch. Rapid replacement, keyboard takeover, drag and zoom preserved the last completed route. Resize completed a pending arrival once. Reload cleared visits.
+- Checked 1440×900, 1024×768, 390×844, 320×568 and 568×320. Keyboard controls, saved viewport restoration, minimap, emulated pinch and scroll, live reduced-motion changes and the Trigger handoff passed. Chrome exposed the current route in adjacent accessibility text nodes. Reading them together confirmed the endpoint when returning to Overview and to a node.
+- Rechecked stationary dot displacement, idle shutdown, pointer exit, density limits, hidden pages and touch fallback. Reviewed the desktop and mobile Trigger and Overview captures. Final runs reported zero browser warnings or errors. Used `gh pr view`, `gh issue view` and `gh issue edit` for scope and checklist updates.
+
+**Next action** — Independent QA should repeat the direct jump and branch switch and compare the two selected captures. Physical touch hardware, screen-reader software and non-Chromium browsers remain untested. No merge, issue closure or M1D work is authorized.
+
 ## 2026-12-17 | M1C interaction and QA revision
 
 **Status** — Revised [PR #32](https://github.com/lncekent/lance-automation/pull/32) on `feature/m1c-execution-motion` after QA and Lance’s testing. Updated the open criteria in [#11](https://github.com/lncekent/lance-automation/issues/11), [#12](https://github.com/lncekent/lance-automation/issues/12) and [#13](https://github.com/lncekent/lance-automation/issues/13). The connection and idle-grid rules here supersede the original M1C notes below.
@@ -11,7 +31,7 @@ The Developer updates this record at the end of each approved development milest
 - **Grid · `5362423`** — Reproduced the stationary pointer losing all displacement. Updated `components/motion/DotGrid.tsx` and both grid SVGs in `public/trigger/`. Retained the requested 120 px radius, 30 px maximum offset, 1 px dot radius and #383838 after visual review. Canvas sampling confirmed that displaced pixels remained unchanged while drawing stopped. Moving away and leaving restored the original grid and stopped drawing again.
 - **Trigger · `0463459`** — Updated `components/nodes/Trigger.tsx`, `app/page.module.css` and workspace styles. The 2.8 s ripple leaves button bounds stable and stops on activation. Hover, Skip, Continue and reduced motion passed. Desktop and mobile captures exposed overlapping text during the first handoff attempt. Labels now fade before the route graphic crosses into the same React Flow instance over 160 ms. Back and a motion preference change during this handoff passed.
 - **Navigation · `0463459`** — Updated `components/workspace/Workspace.tsx` and `useJourney.ts`. Previously, a resize during travel displayed Projects without recording it and Back skipped it. Repeated resize now focused Projects once, recorded the correct edge and restored Projects from Overview. Rapid changes, zoom, drag and keyboard takeover left abandoned nodes unchecked and untraversed. Verified solid Signal Blue during execution, dashed Digital Blue after completion and gray on the other branch. A direct jump to Projects added no Switch edge.
-- Updated README, interaction spec, design system, architecture, roadmap and decisions. Replaced only the selected [desktop activation](screenshots/m1c/activation-1440x900.png) and [mobile history](screenshots/m1c/history-390x844.png) captures. Other checks remain under ignored `.qa/m1c/`. No dependencies changed.
+- Updated README, interaction spec, design system, architecture, roadmap and decisions. Replaced only the selected [desktop activation](https://github.com/lncekent/lance-automation/blob/c55bd65a36d0c2adeb5a6c3ddf34cf401ad9675b/docs/screenshots/m1c/activation-1440x900.png) and [mobile history](https://github.com/lncekent/lance-automation/blob/c55bd65a36d0c2adeb5a6c3ddf34cf401ad9675b/docs/screenshots/m1c/history-390x844.png) captures. Other checks remain under ignored `.qa/m1c/`. No dependencies changed.
 
 ### Checks and review boundary
 
@@ -27,8 +47,8 @@ The Developer updates this record at the end of each approved development milest
 
 | Issue | Implementation and verification |
 |---|---|
-| [#11](https://github.com/lncekent/lance-automation/issues/11) | GSAP pulses the Trigger, routes the signal and reveals content. React Flow owns camera travel. Inspected [desktop activation](screenshots/m1c/activation-1440x900.png) and both branch paths. Only the executing connection turned blue. Idle edges returned to neutral. Skip, Continue and reduced motion bypassed travel. |
-| [#12](https://github.com/lncekent/lance-automation/issues/12) | Changed destinations rapidly and interrupted travel with drag, zoom and keyboard focus. Abandoned branches received no visit or stale focus. Both completed branches produced five checkmarks and four traversed edges. Reload cleared history. See [mobile history](screenshots/m1c/history-390x844.png) after a single branch. |
+| [#11](https://github.com/lncekent/lance-automation/issues/11) | GSAP pulses the Trigger, routes the signal and reveals content. React Flow owns camera travel. Inspected [desktop activation](https://github.com/lncekent/lance-automation/blob/b5b86977b9dc2643fb8b9ab8642ba00a894e60ea/docs/screenshots/m1c/activation-1440x900.png) and both branch paths. Only the executing connection turned blue. Idle edges returned to neutral. Skip, Continue and reduced motion bypassed travel. |
+| [#12](https://github.com/lncekent/lance-automation/issues/12) | Changed destinations rapidly and interrupted travel with drag, zoom and keyboard focus. Abandoned branches received no visit or stale focus. Both completed branches produced five checkmarks and four traversed edges. Reload cleared history. See [mobile history](https://github.com/lncekent/lance-automation/blob/b5b86977b9dc2643fb8b9ab8642ba00a894e60ea/docs/screenshots/m1c/history-390x844.png) after a single branch. |
 | [#13](https://github.com/lncekent/lance-automation/issues/13) | Sampled canvas drawing near a mouse pointer and verified local displacement, settling, idle shutdown, simulated visibility changes and static touch and reduced-motion fallbacks. At 1440×900 and emulated DPR 3 the buffer was capped at 2880×1800. Repeated entry, resize, Back and reload checks showed one canvas and one pointer listener. |
 
 ### Files and checks

@@ -6,11 +6,11 @@ Lance Automation is Lance’s AI automation portfolio. The planned experience tu
 
 Choose **Execute workflow** to meet Lance or **Skip intro** to arrive immediately. Select **Curiosity detected** to explore sample Projects and About Me branches. **Quick access** and **Fit view** show all five connected nodes, including the opening Trigger. **Home** returns to Meet Lance and **Back** restores the previous view.
 
-An idle ripple surrounds Execute workflow. A bright blue pulse follows the executing connection. Checkmarks and dashed Digital Blue paths show completed visits and traversals until the page reloads. Unexplored paths stay gray. Choose another destination, pan or zoom to interrupt travel. Reduced motion skips the animated sequence. Nearby dots stay displaced under a stationary mouse and ease back on exit. Touch and reduced motion keep the grid static.
+The Trigger stays still until activated. A bright blue pulse follows the executing connection. Solid Digital Blue lines show the current route. Other connections stay gray. Checkmarks remember visited nodes until reload, even after you change branches. Overview preserves the route. Choose another destination, pan or zoom to interrupt travel. Reduced motion skips the animated sequence. Nearby dots stay displaced under a stationary mouse and ease back on exit. Touch and reduced motion keep the grid static.
 
 The portrait, counts and sample content are placeholders. Contact is disabled.
 
-[Desktop activation](docs/screenshots/m1c/activation-1440x900.png) · [Mobile history](docs/screenshots/m1c/history-390x844.png) · [Roadmap](docs/ROADMAP.md)
+[Desktop Trigger](docs/screenshots/m1c/trigger-1440x900.png) · [Mobile route and history](docs/screenshots/m1c/history-390x844.png) · [Roadmap](docs/ROADMAP.md) · [React Flow MIT notice](public/react-flow-LICENSE.txt)
 
 ## Run locally
 
