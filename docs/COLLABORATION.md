@@ -17,4 +17,12 @@
 5. **Submit for review.** Obtain authorization for commits, pushes and [PR submission](../.github/PULL_REQUEST_TEMPLATE.md) unless already granted. Target `main` and use `Refs #123` with the real issue number while acceptance is pending. Include the revision, evidence and remaining gaps. Keep PRs current as fixes are verified. ChatGPT reviews independently and Lance has final approval.
 6. **Reconcile progress.** Keep verified work open until Lance accepts it. Close only after verification and approval. Use `Closes #123` only when automatic closure on an authorized merge is appropriate. Close a milestone only after its required issues are accepted and Lance approves the phase. Never infer approval from a passing build, a phase change or a PR.
 
-Until the templates reach `main`, use their local contents when preparing issues and PRs. No extra labels, project board or automation are required.
+Use the repository templates. No extra labels, project board or automation are required.
+
+## Visual evidence
+
+- Save temporary screenshots, recordings and other generated QA artifacts in `.qa/` at the repository root. Git ignores this folder. Keep routine test captures out of commits.
+- For significant UI changes, share only the screenshots needed for independent review. Prefer one desktop and one mobile capture. Include another viewport only when it demonstrates behavior or a regression the pair cannot show. Record other tested sizes and results in the handoff.
+- Preserve selected milestone screenshots in `docs/screenshots/<milestone>/` when they provide a useful reference. Keep the existing M1A screenshots and Git history intact.
+- Link selected evidence from the PR through GitHub or an approved alternative. Check that the reviewer can open it without access to the developer’s machine. Review captures for secrets and private information before sharing.
+- For nonvisual changes, rely on code review, test results and the [developer handoff](DEVELOPER_HANDOFF.md). Screenshots are unnecessary.

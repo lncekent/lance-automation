@@ -8,6 +8,8 @@
 
 ## Acceptance evidence
 
+<!-- For significant UI changes, link reviewer-accessible evidence, usually one desktop and one mobile capture. Keep temporary artifacts in .qa/. For nonvisual work, use code review, test results and the handoff. See docs/COLLABORATION.md#visual-evidence. -->
+
 | Issue criterion | Result | Evidence or remaining gap |
 |---|---|---|
 | | | |
