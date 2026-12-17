@@ -1,0 +1,211 @@
+.workspace {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: clamp(4rem, 11dvh, 6.5rem) 1fr clamp(4rem, 9dvh, 5rem);
+  background: var(--color-canvas) url("/trigger/grid.svg");
+  line-height: 1.25;
+}
+
+.workspace[inert] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.workspace button:enabled {
+  cursor: pointer;
+}
+
+.workspace button:disabled {
+  cursor: not-allowed;
+  color: var(--color-secondary);
+}
+
+.header, .footer, .footer nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header, .footer {
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.brand {
+  margin-right: auto;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.brand small, .footer p {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--text-label);
+  font-weight: 400;
+  color: var(--color-secondary);
+}
+
+.brand small {
+  text-transform: uppercase;
+}
+
+.header button, .footer button {
+  min-height: 2.5rem;
+  padding-inline: clamp(1rem, 2vw, 2rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.header button:first-of-type {
+  width: 11.25rem;
+  min-height: 3rem;
+}
+
+.header button:enabled:hover, .footer button:enabled:hover {
+  border-color: var(--color-signal);
+}
+
+.footer {
+  justify-content: space-between;
+}
+
+.footer p::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.65rem;
+  border-radius: 50%;
+  background: var(--color-signal);
+}
+
+.footer button[aria-label] {
+  font-size: 1.25rem;
+  width: 2.75rem;
+  padding: 0;
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.canvas :global(.react-flow) {
+  --xy-background-color: transparent;
+  --xy-attribution-background-color: transparent;
+}
+
+.canvas[data-view="overview"] {
+  --connection-width: 7;
+}
+
+.canvas :global(.react-flow__attribution a) {
+  color: var(--color-secondary);
+}
+
+.canvas :global(.react-flow__handle) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.canvas .map {
+  border: 1px solid var(--color-line);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  margin: 0 1.25rem 0.5rem 0;
+}
+
+.map svg {
+  width: 10.5rem;
+  height: auto;
+}
+
+.heading {
+  position: absolute;
+  top: 3%;
+  left: 5%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.heading p {
+  color: var(--color-signal);
+  text-transform: uppercase;
+  font-size: var(--text-label);
+}
+
+.heading h1 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+}
+
+.workspace h1:focus {
+  outline: none;
+}
+
+@media (max-width: 80rem), (max-height: 48rem) {
+  .canvas .map {
+    margin: 0 0.5rem 0.25rem 0;
+  }
+
+  .map svg {
+    width: 7rem;
+  }
+}
+
+@media (max-width: 48rem), (max-height: 36rem) {
+  .workspace {
+    grid-template-rows: 3.875rem 1fr 3.875rem;
+  }
+
+  .brand {
+    font-size: 1rem;
+  }
+
+  .header button:first-of-type {
+    width: auto;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .header button:disabled, .brand small, .footer p, .canvas .map {
+    display: none;
+  }
+
+  .footer, .footer nav {
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .footer button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: clamp(0.375rem, 2.5vw, 1.25rem);
+    font-size: 0.8125rem;
+  }
+
+  .heading h1 {
+    margin-top: 0.25rem;
+  }
+}
+
+@media (height < 30rem) {
+  .workspace {
+    grid-template-rows: 3.25rem 1fr 3.25rem;
+  }
+
+  .heading p {
+    display: none;
+  }
+
+  .heading h1 {
+    font-size: 1rem;
+  }
+}
