@@ -3,9 +3,10 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import styles from "@/app/page.module.css";
 
-export function Trigger({ enter }: { enter: (skip: boolean) => void }) {
+export function Trigger({ enter, departing }: { enter: (skip: boolean) => void; departing: boolean }) {
   const screen = useRef<HTMLDivElement>(null);
-  const [running, setRunning] = useState(false);
+  const [activating, setActivating] = useState(false);
+  const running = activating || departing;
 
   useGSAP(() => {
     if (!running) return;
@@ -15,7 +16,11 @@ export function Trigger({ enter }: { enter: (skip: boolean) => void }) {
     const bolt = root.querySelector("[data-bolt]")!;
     const target = bolt.getBoundingClientRect();
     const skip = () => enter(true);
-    const timeline = gsap.timeline({ onComplete: () => enter(false) });
+    const timeline = gsap.timeline({ onComplete: () => {
+      motion.removeEventListener("change", skip);
+      setActivating(false);
+      enter(false);
+    } });
     root.querySelector<HTMLButtonElement>("[data-continue]")?.focus({ preventScroll: true });
     timeline
       .to("[data-trigger]", { scale: 1.12, repeat: 1, yoyo: true, duration: 0.11 })
@@ -29,13 +34,15 @@ export function Trigger({ enter }: { enter: (skip: boolean) => void }) {
       .from("[data-continue]", { opacity: 0, duration: 0.25 }, 0.12)
       .from("[data-track]", { scaleX: 0, transformOrigin: "left", duration: 0.35 }, 0.48)
       .fromTo("[data-pulse]", { left: "0%" }, { left: "100%", duration: 0.72, ease: "power2.inOut" }, 0.55)
-      .to("[data-receiver]", { borderColor: "var(--color-signal)", duration: 0.15 }, 1.2);
+      .to("[data-receiver]", { borderColor: "var(--color-signal)", duration: 0.15 }, 1.2)
+      // Leave only the route graphic during the handoff to avoid overlapping text.
+      .to("header, p[data-route], [data-receiver] > *, [data-continue]", { opacity: 0, duration: 0.12 }, 1.23);
     motion.addEventListener("change", skip, { once: true });
     return () => motion.removeEventListener("change", skip);
   }, { scope: screen, dependencies: [running], revertOnUpdate: true });
 
   return (
-    <div className={styles.screen} ref={screen}>
+    <div className={styles.screen} ref={screen} inert={departing}>
       <header className={styles.header}>
         <span className={styles.brand}>lance automation.</span>
         <button
@@ -56,7 +63,7 @@ export function Trigger({ enter }: { enter: (skip: boolean) => void }) {
         <button
           type="button"
           className={styles.execute}
-          onClick={() => matchMedia("(prefers-reduced-motion: reduce)").matches ? enter(true) : setRunning(true)}
+          onClick={() => matchMedia("(prefers-reduced-motion: reduce)").matches ? enter(true) : setActivating(true)}
         >
           <span data-trigger="" className={styles.trigger} aria-hidden="true">
             ϟ

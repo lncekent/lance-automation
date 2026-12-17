@@ -18,7 +18,7 @@ export function Workspace() {
   const canvas = useRef<HTMLDivElement>(null);
   const [flow, setFlow] = useState<ReactFlowInstance<WorkspaceNode>>();
   const [size, setSize] = useState<Size>({ width: 1440, height: 720 });
-  const { graph, view, visited, traversed, navigate, interrupt, back, canGoBack } =
+  const { graph, view, handoff, visited, traversed, navigate, interrupt, back, canGoBack } =
     useJourney(flow, size, canvas);
   const intro = view === "trigger";
   const overview = view === "overview";
@@ -28,14 +28,15 @@ export function Workspace() {
   const edges = useMemo(() => connections.map((edge): Edge => ({
     ...edge,
     style: traversed.has(edge.id)
-      ? { stroke: "var(--color-decorative)", strokeDasharray: overview ? "28 18" : "8 6" }
+      ? { stroke: "var(--color-accent)", strokeDasharray: overview ? "28 18" : "8 6" }
       : undefined,
   })), [overview, traversed]);
 
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      if (width && height) setSize({ width, height });
+      if (width && height) setSize(current =>
+        current.width === width && current.height === height ? current : { width, height });
     });
     observer.observe(canvas.current!);
     return () => observer.disconnect();
@@ -44,7 +45,7 @@ export function Workspace() {
   return (
     <Navigate.Provider value={navigate}>
       <DotGrid />
-      {intro && <Trigger enter={(skip) => navigate("meet", skip)} />}
+      {(intro || handoff) && <Trigger departing={handoff} enter={(skip) => navigate("meet", skip)} />}
       <div className={styles.workspace} inert={intro} aria-hidden={intro}
         onFocusCapture={event => {
           if (event.target instanceof HTMLButtonElement) interrupt();
@@ -56,7 +57,8 @@ export function Workspace() {
           <button type="button" disabled title="Contact is unavailable in this preview">Contact</button>
         </header>
 
-        <main className={styles.canvas} ref={canvas} data-view={view} aria-label="Portfolio workspace"
+        <main className={styles.canvas} ref={canvas} data-view={view} data-launching={handoff || undefined}
+          aria-label="Portfolio workspace"
           onWheelCapture={interrupt}
           onPointerDownCapture={event => {
             if (!(event.target as Element).closest("button")) interrupt();

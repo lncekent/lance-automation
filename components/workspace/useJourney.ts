@@ -10,16 +10,21 @@ const start: Target = { view: "trigger", from: "trigger" };
 export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, size: Size,
   canvas: RefObject<HTMLDivElement | null>) {
   const [target, setTarget] = useState(start);
+  const [handoff, setHandoff] = useState(false);
   const [history, setHistory] = useState<Snapshot[]>([]);
   const [visited, setVisited] = useState<ReadonlySet<View>>(new Set(["trigger"]));
   const [traversed, setTraversed] = useState<ReadonlySet<string>>(new Set());
   const lastTarget = useRef(start);
+  const pending = useRef<Target | null>(null);
   const arrived = useRef(start);
   const movement = useRef<(() => void) | null>(null);
   const { view } = target;
   const graph = useMemo(() => layout(view, size), [view, size]);
 
-  const interrupt = useCallback(() => movement.current?.(), []);
+  const interrupt = useCallback(() => {
+    setHandoff(false);
+    movement.current?.();
+  }, []);
 
   const navigate = useCallback((next: View, immediate = false) => {
     interrupt();
@@ -31,6 +36,7 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
         setHistory(previous => [...previous, { view, size, viewport }]);
       }
     }
+    if (view === "trigger" && next === "meet" && !immediate) setHandoff(true);
     setTarget({ view: next, from: arrived.current.view, immediate });
   }, [flow, graph, interrupt, size, target, view]);
 
@@ -50,14 +56,16 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
     const { restore, from } = target;
     const sameSize = restore?.size.width === size.width && restore.size.height === size.height;
     const destination = sameSize ? restore.viewport : graph.viewport;
-    // Resizing reframes the graph. It must never complete an abandoned journey.
-    if (!changed) {
-      void camera.setViewport(destination, { duration: 0 });
+    // Effect cleanup stops the old camera. Only a still-pending trip may
+    // finish at the resized destination. Preserve manual camera takeovers.
+    if (changed) pending.current = target;
+    if (pending.current !== target) {
+      if (arrived.current === target) void camera.setViewport(destination, { duration: 0 });
       return;
     }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const edge = restore ? undefined : connectionBetween(from, view);
-    const animate = view !== "trigger" && !target.immediate && !motion.matches;
+    const animate = changed && view !== "trigger" && !target.immediate && !motion.matches;
     const launching = animate && from === "trigger" && graph.launch;
     const duration = animate ? (launching ? 780 : edge ? 640 : 450) : 0;
     if (launching) void camera.setViewport(launching, { duration: 0 });
@@ -80,12 +88,14 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
     function complete() {
       if (!alive) return;
       cleanup();
+      pending.current = null;
+      setHandoff(false);
       arrived.current = target;
       if (view !== "overview") {
         setVisited(previous => previous.has(view) ? previous : new Set(previous).add(view));
       }
       if (edge) setTraversed(previous => previous.has(edge.id) ? previous : new Set(previous).add(edge.id));
-      document.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+      document.querySelector<HTMLElement>("h1:not([inert] *)")?.focus({ preventScroll: true });
     }
 
     function finish() {
@@ -101,17 +111,22 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
       void camera.setViewport(camera.getViewport(), { duration: 0 });
     }
 
-    if (duration) {
-      movement.current = cancel;
-      motion.addEventListener("change", finish, { once: true });
-    }
+    movement.current = () => {
+      pending.current = null;
+      cancel();
+    };
+    if (duration) motion.addEventListener("change", finish, { once: true });
     void camera.setViewport(destination, { duration }).then(success => {
       if (!alive) return;
       if (success) complete();
-      else cleanup();
+      else {
+        setHandoff(false);
+        pending.current = null;
+        cleanup();
+      }
     });
     return cancel;
   }, [canvas, flow, graph, size, target, view]);
 
-  return { graph, view, visited, traversed, navigate, interrupt, back, canGoBack: history.length > 0 };
+  return { graph, view, handoff, visited, traversed, navigate, interrupt, back, canGoBack: history.length > 0 };
 }
