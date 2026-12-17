@@ -23,7 +23,7 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
-## Repository layout at Milestone 1D
+## Repository layout at Milestone 2
 ```text
 app/
   layout.tsx                # root layout, local Inter and metadata
@@ -34,7 +34,8 @@ app/
   favicon.ico
 components/workspace/       # React Flow, interruptible navigation, history and minimap
 components/motion/          # custom signal edge, GSAP timeline and Canvas 2D grid
-components/nodes/           # opening Trigger, graph cards and focused views
+components/nodes/           # Trigger, Meet, Switch, portfolio sections and local Contact preview
+lib/content/portfolio.ts    # typed, approved public records and derived metrics
 lib/workspace/graph.ts      # typed topology, responsive anchors and framing
 public/trigger/             # desktop and mobile grids, unused original ring assets
 public/react-flow-LICENSE.txt  # MIT notice served alongside the app
@@ -49,7 +50,7 @@ package-lock.json           # npm dependency versions
 Keep the root-level `app/` layout. The local installation and generated outputs in `node_modules/`, `.next/` and `next-env.d.ts` are ignored. See [Developer handoff](DEVELOPER_HANDOFF.md) for verified versions and results.
 
 ## Spatial engine
-One React Flow instance stays mounted behind the opening Trigger. It is inert until entry. Five custom nodes share four read-only connections. Overview and focused views use the same node IDs and center positions within each layout. On narrow portrait screens, the graph runs vertically. Focused panels scroll independently when their content overflows.
+One React Flow instance stays mounted behind the opening Trigger. It is inert until entry. Trigger, Meet and Switch plus five destinations share seven read-only connections. Section metadata supplies the Switch choices, graph edges and Overview cards. IDs stay stable across layouts. Phones follow a vertical graph and short landscape overviews tighten row spacing. Far connections run through gaps between panels. The execution pulse follows the same SVG path. Focused panels scroll independently when their content overflows.
 
 React Flow computes the camera with `getViewportForBounds` and applies it with `setViewport`. Skip and reduced motion move immediately. React state keeps a session stack of views and viewport snapshots. Back restores the saved pan and zoom at the same size, or reframes the destination after a resize. The desktop minimap yields to Quick access and Fit view on small screens.
 
@@ -67,8 +68,14 @@ React Flow hides its visible attribution through [ProOptions](https://reactflow.
 
 The SVG supplies the resting grid. Canvas 2D tracks the last mouse position and eases offsets within a 120 CSS pixel radius. It retains up to 256 dots with a six-million-pixel backing buffer. Drawing stops at the displaced target or at rest and clears on visibility changes. Touch and reduced motion retain the SVG.
 
+## Content and styling
+Keep content separate from the graph. Publish only owner-approved records with stable IDs in `lib/content/portfolio.ts`. The three V.01 concepts are demos. Meet derives project totals excluding demos, counts languages from the profile and counts certifications by category. Missing records produce a dash with an accessible explanation. Omit unapproved evidence links and contact channels.
+
+Use Tailwind utilities and the existing theme for new presentation. Container queries respond to the panel width inside the canvas. Retain CSS Modules for spatial behavior, animations, React Flow overrides and existing working components. Address functional blockers and failed criteria immediately. Track discretionary changes in the [stabilization backlog](https://github.com/lncekent/lance-automation/milestone/10) before production QA.
+
+Contact is a local simulation. Unnamed inputs stay in the form, submission is prevented and only errors and preview state enter React state. Leaving the node discards the fields. No submission endpoint, storage or public contact address is configured.
+
 ## Approved boundaries
-Keep typed content independent of the graph. Introduce shared UI, production content and contact modules only when their milestones require them.
 
 - React Flow exclusively controls the viewport and camera, including pan, zoom, fit and focus. Use its nodes, edges, minimap and controls. Import its CSS, size its parent explicitly and disable visitor edits and connection creation.
 - GSAP sequences execution signals and content reveals. Keep viewport transforms under React Flow's control.

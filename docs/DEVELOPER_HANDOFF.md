@@ -2,6 +2,39 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-17 | M2 portfolio nodes and content
+
+**Status** — Ready for independent review on `feature/m2-portfolio-content`. [Content models](https://github.com/lncekent/lance-automation/commit/47c60c5) and [workspace implementation](https://github.com/lncekent/lance-automation/commit/531c7fe41212e426363240b0c1ff27b008e0e951) cover [Issues #16–22](https://github.com/lncekent/lance-automation/milestone/7). All seven issues and M2 await QA and Lance’s approval.
+
+**M1 completion** — Confirmed [PR #33](https://github.com/lncekent/lance-automation/pull/33) still pointed to `976270b` and merged using `gh pr merge --merge --match-head-commit`. Marked the criteria complete and closed #14, #15 and #6 via `gh api`, then closed M1D and M1. Verified local `main` and `origin/main` at `a019c99` before creating this branch. Preserved the existing local whitespace on the M2 roadmap row outside the submission.
+
+### Scope and evidence
+
+- `lib/content/portfolio.ts` separates approved profile copy, three labeled V.01 demo concepts and empty collections from presentation. Totals exclude demos. Unpublished metrics remain links with accessible explanations.
+- `lib/workspace/graph.ts`, `components/motion/SignalEdge.tsx`, the workspace and node components connect eight nodes with seven solid edges. Overview, Switch, metrics and direct Contact reuse the existing camera and history. Adjusted short landscape framing and routed distant phone branches through gaps so they remain distinct.
+- `PortfolioSections.tsx` and `Contact.tsx` use the existing Tailwind theme. Contact only validates locally. No data storage, transmission, live integration, inspection views or new dependencies.
+- Updated agent guidance, README, architecture, design, interactions, decisions and roadmap. [#34](https://github.com/lncekent/lance-automation/issues/34) tracks discretionary work after M5 and before M6.
+- Reviewed V.01 frames 03–06, 08–12 and 14. Selected [desktop Overview](screenshots/m2/overview-desktop.png) and [mobile Contact](screenshots/m2/contact-mobile.png). Other captures stay in ignored `.qa/`.
+
+### Verification and reproduction
+
+| Check | Observed result |
+|---|---|
+| `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` | Passed. Next.js 16.5.2 generated 4/4 static pages. |
+| Inline Node render checks using installed TypeScript and React DOM | Passed for unique project IDs, no published totals, empty collections, all five routes and in-memory fixtures for profile details, project types, posts and credentials with and without evidence. Fixtures were never published. |
+| Local production server and isolated headless browsers via Node and DevTools Protocol | Chrome 158 and Edge 159 exercised keyboard and touch emulation. Brave (Chromium 159) exercised route changes and interruption. All use Chromium. |
+| Trigger → Meet → Switch → each destination → Return, then each Overview card | Verified heading focus, active path and pulse, persistent checkmarks, direct jumps without intermediate visits, Back, Home, resize during travel, manual and rapid interruption. Desktop minimap drag and Fit restored the framing. |
+| Overview at 320×568, 390×844, 568×320, 844×390, 768×1024, 1024×768, 1366×768 and 1440×900 | All eight card centers reachable. Sampled SVG paths cleared unrelated cards. Reviewed desktop and mobile captures. |
+| Reduced motion, keyboard, accessibility tree and emulated touch | Checked named controls, focus, scrollable choices and all five branches. A fast one-way test swipe overshot a compact choice. Controlled swipes passed at 320×568, 390×844 and 568×320. |
+| Contact via header, Meet, Switch, Projects and Overview | At 1440×900, 320×568 and 568×320, blank or whitespace input and malformed email produced associated errors and first-error focus. Corrected input focused “Preview complete. No message was sent.” No network requests or URL data during form interaction. |
+| Grid and contrast | Chrome confirmed stationary displacement, idle stop, restoration and reduced-motion and touch fallbacks. Brave’s blank canvas readback contained low RGB noise. Alpha returned to the blank baseline after movement and exit. Calculated 4.94:1 for button text on Digital Blue and 3.81:1 for field borders against the panel. |
+
+### Gaps and next action
+
+No known blocking M2 defect. Still needed from Lance for publication are an approved portrait, background, education, experience, languages and tools, real projects and previews, posts, credentials with public evidence and a direct contact channel. A résumé and interests are optional. No physical phone, standalone screen reader, Gecko or WebKit checks were performed.
+
+Independent QA should repeat branch switching, compact keyboard navigation and the simulated Contact flow. Await Lance’s approval before merge, issue closure or M3. Live delivery stays in M5.
+
 ## 2026-12-17 | M1D accessibility and validation
 
 **Status** — Tested implementation [52cbfbd](https://github.com/lncekent/lance-automation/commit/52cbfbda5637f61e480e651460f2e960d761105f) on `feature/m1d-accessibility-validation` from synchronized `main` at `7b97929`. [#14](https://github.com/lncekent/lance-automation/issues/14), [#15](https://github.com/lncekent/lance-automation/issues/15) and [#6](https://github.com/lncekent/lance-automation/issues/6) await independent QA and Lance’s approval. M1 and M1D remain open.

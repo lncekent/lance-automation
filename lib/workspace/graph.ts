@@ -1,11 +1,41 @@
 import { getViewportForBounds, type Edge, type Node } from "@xyflow/react";
 
+export const sections = {
+  about: {
+    name: "About Me", label: "03 / Human node", detail: "Education · Experience",
+    question: "Who’s behind these workflows?", hint: "Education, experience and skills.",
+    heading: "More than workflows.", description: "The human behind the systems. Background, experience and technical interests.",
+  },
+  projects: {
+    name: "Projects", label: "04 / Execution library", detail: "Solutions · Workflows",
+    question: "What have you built?", hint: "Solutions and case studies.",
+    heading: "Ideas, executed.", description: "Explore the systems behind the solutions.",
+  },
+  blogs: {
+    name: "Blogs", label: "05 / Activity log", detail: "Updates · Articles",
+    question: "What have you been up to?", hint: "Learning, events and insights.",
+    heading: "Always iterating.", description: "Blogs, short updates and lessons from building workflows.",
+  },
+  achievements: {
+    name: "Achievements", label: "06 / Milestones", detail: "Credentials · Recognition",
+    question: "What have you accomplished?", hint: "Credentials and milestones.",
+    heading: "Progress, recorded.", description: "Certifications, recognition and community involvement.",
+  },
+  contact: {
+    name: "Contact", label: "07 / Output node", detail: "Services · Inquiries",
+    question: "Can we work together?", hint: "Services, inquiries and collaboration.",
+    heading: "Let’s make work flow.", description: "Preview an inquiry about automation services or collaboration. Nothing will be sent.",
+  },
+} as const;
+
+export type Section = keyof typeof sections;
+export const sectionIds = Object.keys(sections) as Section[];
+
 export const destinations = {
   trigger: { name: "Trigger", label: "00 / Trigger", detail: "Execute workflow" },
   meet: { name: "Meet Lance", label: "01 / Initialization", detail: "The human behind the system." },
   switch: { name: "Explore", label: "02 / Switch", detail: "Choose a path." },
-  about: { name: "About Me", label: "03 / Human", detail: "Education · Experience" },
-  projects: { name: "Projects", label: "04 / Execution", detail: "Solutions · Workflows" },
+  ...sections,
 } as const;
 
 export type Destination = keyof typeof destinations;
@@ -30,8 +60,7 @@ function connect(source: Destination, target: Destination) {
 export const connections = [
   connect("trigger", "meet"),
   connect("meet", "switch"),
-  connect("switch", "about"),
-  connect("switch", "projects"),
+  ...sectionIds.map(id => connect("switch", id)),
 ];
 
 // Each destination has a single parent in this workflow. Follow incoming
@@ -58,30 +87,27 @@ export function connectionBetween(from: View, to: View) {
 // Each anchor stays fixed when its card expands. Mobile follows a vertical path.
 const horizontal = {
   trigger: [0, 0], meet: [1650, 0], switch: [3300, 0],
-  about: [5100, -740], projects: [5100, 740],
+  about: [5100, -1100], projects: [5100, 0], blogs: [5100, 1100],
+  achievements: [6800, -550], contact: [6800, 550],
 };
 const vertical = {
   trigger: [0, 0], meet: [0, 940], switch: [0, 1880],
-  about: [-510, 2820], projects: [510, 2820],
-};
-
-const cardSizes = {
-  trigger: [400, 400], meet: [1280, 720], switch: [1050, 720],
-  about: [1320, 650], projects: [1320, 650],
+  about: [-1000, 2820], projects: [1000, 2820], blogs: [-1000, 3760],
+  achievements: [1000, 3760], contact: [0, 4700],
 };
 
 function dimensions(id: Destination, view: View, size: Size, mobile: boolean) {
   if (view === "overview") {
-    if (mobile && id !== "trigger") {
-      return id === "meet" || id === "switch" ? [1250, 610] : [945, 570];
-    }
-    return cardSizes[id];
+    if (!mobile && size.height < 360) return id === "trigger" ? [680, 680] : [1480, 640];
+    if (id === "trigger") return mobile ? [720, 720] : [460, 460];
+    if (mobile) return [1760, 720];
+    return id === "meet" || id === "switch" ? [1260, 720] : [1480, 780];
   }
   if (view !== id || id === "trigger") {
     return id === "trigger" ? [80, 80] : [280, 148];
   }
   const width = Math.min(id === "meet" ? 1090 : 1220, size.width - (mobile ? 32 : 80));
-  const height = Math.min(size.height - 12, mobile ? 830 : id === "meet" ? 600 : 570);
+  const height = Math.min(size.height - 12, mobile ? 830 : id === "meet" ? 600 : 690);
   return [Math.max(240, width), Math.max(110, height)];
 }
 
@@ -93,12 +119,14 @@ export function layout(view: View, size: Size) {
   const overview = view === "overview";
   // The map shares the heading row in overview and sits beside focused panels.
   const hasMap = size.width > 768 && size.height > 449;
-  const fitsBelowCards = size.width > 1280 && size.height >= 700 && view !== "meet";
+  const fitsBelowCards = size.width > 1280 && size.height >= 950 && view !== "meet";
   const gutter = hasMap && !overview && !fitsBelowCards ? (size.width > 1280 ? 164 : 112) : 0;
   const frame = { width: size.width - gutter, height: size.height };
   const anchors = mobile ? vertical : horizontal;
   const nodes = (Object.keys(destinations) as Destination[]).map((destination) => {
-    const [x, y] = anchors[destination];
+    const [x, centerY] = anchors[destination];
+    // Reduce gaps in short landscape overviews to keep the names legible.
+    const y = overview && !mobile && size.height < 360 ? centerY * 0.76 : centerY;
     const [width, height] = dimensions(destination, view, frame, mobile);
     return {
       id: destination,

@@ -2,15 +2,15 @@
 
 Lance Automation is Lance’s AI automation portfolio. The planned experience turns portfolio navigation into a workflow. Visitors start with a trigger, meet Lance, then follow a branch to projects, background, posts, achievements or contact. They can also jump directly to a section.
 
-**Current preview · M1D accessibility and validation**
+**Current preview · M2 portfolio nodes and content**
 
-Choose **Execute workflow** to meet Lance or **Skip intro** to arrive immediately. Select **Curiosity detected** to explore sample Projects and About Me branches. **Quick access** and **Fit view** show all five connected nodes, including the opening Trigger. **Home** returns to Meet Lance and **Back** restores the previous view.
+Choose **Execute workflow** to meet Lance or **Skip intro** to arrive immediately. Select **Curiosity detected** to explore About Me, Projects, Blogs, Achievements or Contact. **Quick access** and **Fit view** show all eight nodes. **Home** returns to Meet Lance and **Back** restores the previous view.
 
 A subtle outline pulses around the idle Trigger. A bright blue pulse follows the executing connection. Solid Digital Blue lines show the current route. Other connections stay gray. Checkmarks remember visited nodes until reload, even after you change branches. Overview preserves the route. Choose another destination, pan or zoom to interrupt travel. Reduced motion skips the animated sequence. Nearby dots stay displaced under a stationary mouse and ease back on exit. Touch and reduced motion keep the grid static.
 
 Use Tab and Shift+Tab to move between controls and Enter or Space to activate them. On smaller screens, scroll the reading panel for more content. Home returns to the start of Meet Lance. Quick access provides a keyboard alternative to exploring the minimap.
 
-The portrait, counts and sample content are placeholders. Contact is disabled.
+The portrait and unpublished counts are placeholders. Projects shows three labeled demo concepts. Other collections have empty states until Lance supplies approved records. **Contact** validates a preview locally and sends nothing.
 
 [Desktop Trigger](docs/screenshots/m1c/trigger-1440x900.png) · [Mobile route and history](docs/screenshots/m1c/history-390x844.png) · [Roadmap](docs/ROADMAP.md) · [React Flow MIT notice](public/react-flow-LICENSE.txt)
 

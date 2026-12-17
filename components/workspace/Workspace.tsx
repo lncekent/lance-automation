@@ -51,13 +51,13 @@ export function Workspace() {
       {(intro || handoff) && <Trigger departing={handoff} enter={(skip) => navigate("meet", skip)} />}
       <div className={styles.workspace} inert={intro} aria-hidden={intro}
         onFocusCapture={event => {
-          if (event.target instanceof HTMLButtonElement) interrupt();
+          if (event.target.matches("button, input, textarea, a[href]")) interrupt();
         }}
       >
         <header className={styles.header}>
           <div className={styles.brand}>lance automation.<small>Portfolio / V.01</small></div>
           <button type="button" onClick={() => navigate("overview")}>Quick access</button>
-          <button type="button" disabled title="Contact is unavailable in this preview">Contact</button>
+          <button type="button" onClick={() => navigate("contact")}>Contact</button>
         </header>
 
         <main className={styles.canvas} ref={canvas} data-view={view} data-launching={handoff || undefined}

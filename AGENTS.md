@@ -1,7 +1,7 @@
 # Lance Automation | Agent instructions
 
 ## Mission and current phase
-Build **The Executable Portfolio**, a premium, interactive AI automation portfolio. V.01 Figma design is approved. The library-assisted stack is approved. Current phase: local setup, then a small spatial-engine proof of concept. Do not implement the full portfolio in one pass.
+Build **The Executable Portfolio**, Lance’s interactive AI automation portfolio. M1 is accepted. M2 covers portfolio nodes and content. Keep inspection in M3 and live contact in M5. Work only within the phase Lance authorizes.
 
 ## Read before editing
 - Follow `docs/COLLABORATION.md`. Read the issue, confirm scope and work on a dedicated branch. Maintain GitHub issues, milestones, PRs and docs. Close work only after verification and Lance's final approval.
@@ -17,6 +17,8 @@ Build **The Executable Portfolio**, a premium, interactive AI automation portfol
 - Treat Figma V.01 as the visual reference and these docs as the behavior reference. If there is a material conflict, explain it and ask before changing the approved design or architecture.
 - Inspect the existing code and package versions first. Use official library docs for APIs. Reuse React Flow, GSAP and existing components; avoid redundant packages and infrastructure.
 - Plan small changes, implement only the requested milestone, and keep code typed, modular and accessible. Never redesign unrelated sections.
+- Prioritize feature completeness. Fix blockers and failed criteria now. Log optional UX and refactoring work in GitHub for enhancement and stabilization before production QA.
+- Use Tailwind first for new UI. Keep CSS Modules for spatial behavior, animations and React Flow overrides. Leave unrelated working components intact.
 - Use Inter, neutral black, restrained Digital Blue and meaningful motion. No space theme, generic AI gradients, or identical cards for every node.
 - Never invent personal statistics, credentials, testimonials, results or real project data. Clearly mark demo content and placeholders.
 - Keep real secrets server-side, never commit them, and never expose n8n credentials or webhook secrets in client code. No live contact submission until approved and tested.
