@@ -29,6 +29,7 @@
 }
 
 .card, .bolt {
+  position: relative;
   display: grid;
   border-radius: 5%;
 }
@@ -41,7 +42,22 @@
   background: var(--color-accent);
 }
 
-.bolt span { font-size: 52cqw; }
+.bolt span:last-child { font-size: 52cqw; }
+
+.check {
+  position: absolute;
+  top: 4cqw;
+  right: 5cqw;
+  color: var(--color-secondary);
+  font-size: 7cqw;
+  font-weight: 600;
+}
+
+.bolt .check {
+  color: var(--color-text);
+  font-size: 20cqw;
+  right: 10cqw;
+}
 
 .summary {
   display: flex;

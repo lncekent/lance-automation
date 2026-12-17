@@ -14,6 +14,7 @@ export type Size = { width: number; height: number };
 export type WorkspaceNode = Node<{
   destination: Destination;
   active: boolean;
+  visited?: boolean;
   vertical: boolean;
 }, "portfolio">;
 
@@ -22,7 +23,7 @@ function connect(source: Destination, target: Destination): Edge {
     id: source + "-" + target,
     source,
     target,
-    style: { stroke: "var(--color-signal)", strokeWidth: "var(--connection-width, 2)" },
+    type: "signal",
   };
 }
 
@@ -32,6 +33,13 @@ export const connections = [
   connect("switch", "about"),
   connect("switch", "projects"),
 ];
+
+// Direct jumps and Overview never imply a visit to an intermediate branch.
+export function connectionBetween(from: View, to: View) {
+  return connections.find(({ source, target }) =>
+    (source === from && target === to) || (target === from && source === to)
+  );
+}
 
 // Each anchor stays fixed when its card expands. Mobile follows a vertical path.
 const horizontal = {
@@ -105,5 +113,9 @@ export function layout(view: View, size: Size) {
     bounds, frame.width, frame.height - inset, minZoom, limit, overview ? "4%" : 0,
   );
   viewport.y += inset;
-  return { nodes, viewport };
+  // Hand off the activation composition to the same two anchors in React Flow.
+  const launch = view === "meet" ? getViewportForBounds({
+    x: 0, y: 0, width: anchors.meet[0] || 1, height: anchors.meet[1] || 1,
+  }, size.width, size.height, minZoom, 1, "18%") : undefined;
+  return { nodes, viewport, launch };
 }
