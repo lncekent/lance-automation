@@ -33,7 +33,7 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 - [x] Render the static grid and responsive desktop and mobile Trigger layouts.
 - [x] Check focus, accessible control names, contrast, reduced motion and short landscape sizing.
 
-**Milestone 1B · Spatial engine** is under review in [PR #31](https://github.com/lncekent/lance-automation/pull/31). Independent QA requested accessibility and reduced-motion checks before final acceptance. Lance’s decision is pending.
+**Milestone 1B · Spatial engine** passed independent QA and received Lance’s final approval. [PR #31](https://github.com/lncekent/lance-automation/pull/31) merged into `main` at `221867f`.
 
 - [x] #7 Render five connected read-only nodes in one React Flow workspace. Support pan and zoom.
 - [x] #8 Enter Meet Lance by click, Enter or Space. Provide immediate Skip and keyboard access to Switch and Projects.
@@ -41,7 +41,7 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 - [x] #10 Fit the overview, show a desktop minimap, and provide Quick access, Home, Back and zoom controls.
 - [x] Run lint, type checking, production build and targeted Chrome checks. See [M1B evidence](DEVELOPER_HANDOFF.md).
 
-**Upcoming · M1C and M1D** require separate authorization.
+**Milestone 1C · Execution and motion** is authorized for Issues #11–13. M1D requires separate approval.
 
 - [ ] Add subtle cursor repulsion with a static touch and reduced-motion fallback.
 - [ ] Signal animation and camera land on Meet Lance without a route reload.
@@ -53,6 +53,6 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 2. All approved nodes and content model; 3. project/blog/credential inspection and shareable routes; 4. complete responsive and accessibility work; 5. secure n8n contact integration; 6. QA, deployment and documentation. Optional later: light mode, live automation lab, command palette, semantic zoom enhancement. Do not mark milestones complete without evidence.
 
 ## Review and approval
-The [GitHub collaboration protocol](COLLABORATION.md) assigns issue, milestone, PR and documentation maintenance to Codex. ChatGPT reviews independently. Lance retains final approval. [PR #30](https://github.com/lncekent/lance-automation/pull/30) merged M0 and M1A. The [M1B milestone](https://github.com/lncekent/lance-automation/milestone/4) tracks Issues #7–10.
+Lance accepted M0 and M1A from [PR #30](https://github.com/lncekent/lance-automation/pull/30) and M1B from [PR #31](https://github.com/lncekent/lance-automation/pull/31). Issues #1–5 and #7–10 and the three corresponding milestones are closed. Integrated [M1](https://github.com/lncekent/lance-automation/milestone/2) and [#6](https://github.com/lncekent/lance-automation/issues/6) remain open under the [collaboration protocol](COLLABORATION.md).
 
 At the end of each approved development milestone, update the [developer handoff](DEVELOPER_HANDOFF.md) with evidence for review. Stop at the authorized milestone boundary. Commits, pushes, merges and destructive Git operations require explicit authorization.

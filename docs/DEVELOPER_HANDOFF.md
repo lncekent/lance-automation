@@ -2,6 +2,10 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-17 | M0, M1A and M1B final acceptance
+
+Lance confirmed final acceptance following independent QA. Merged [PR #31](https://github.com/lncekent/lance-automation/pull/31) at `221867f` with `gh pr merge --match-head-commit` and fast-forwarded local `main` to `origin/main`. Updated all nine issue checklists and closed #1–5 and #7–10 as completed. Verified the individual GitHub issue states and closed milestones M0, M1A and M1B. Integrated M1 and #6 remain open. No history was rewritten.
+
 ## 2026-12-17 | M1B independent QA revision
 
 **Status** — [PR #31](https://github.com/lncekent/lance-automation/pull/31) received independent review. Lance requested corrections before acceptance. The revision is limited to accessible canvas navigation, reduced motion and documentation.

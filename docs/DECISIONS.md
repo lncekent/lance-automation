@@ -26,4 +26,6 @@
 | 2026-12-17 | Use immediate Skip and reduced-motion navigation. Keep the desktop minimap clear of content and retain Quick access and Fit view on small screens. | Allow guided navigation and free exploration with the five approved nodes. | Pending review | [M1B captures](screenshots/m1b/) |
 | 2026-12-17 | Keep temporary QA artifacts in ignored `.qa/` and select representative evidence for independent review. | Keep milestone references accessible and avoid committing routine captures. | Approved by Lance | [Visual evidence policy](COLLABORATION.md#visual-evidence) |
 
-Append material decisions here. Record commands, outcomes, concerns and next actions in the shared handoff. Publication, merging and the next milestone require explicit approval.
+| 2026-12-17 | Accept M0, M1A and M1B and authorize M1C development and submission. | Independent QA approved PR #31 and Lance confirmed final acceptance of all three phases. | Accepted and reconciled. Integrated M1 stays open. | [PR #30](https://github.com/lncekent/lance-automation/pull/30), [PR #31](https://github.com/lncekent/lance-automation/pull/31) and PM direction |
+
+Append material decisions here. Record commands, outcomes, concerns and next actions in the shared handoff. M1C merge and M1D require explicit approval.
