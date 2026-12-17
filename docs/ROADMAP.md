@@ -24,7 +24,7 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 - [x] Pass ESLint, standalone TypeScript checking and the production build with font access.
 - [x] Review existing Git changes, preserve user files and document the actual architecture and handoff process.
 - [x] Read the project context and confirm Figma access to Trigger, Meet Lance and Workspace Overview during the engineering review.
-- [x] Commit and push the authorized baseline on the feature branch for [PR #30](https://github.com/lncekent/lance-automation/pull/30). QA and final acceptance remain pending.
+- [x] Commit and push the authorized baseline on the feature branch for [PR #30](https://github.com/lncekent/lance-automation/pull/30). The PR has merged into `main`.
 
 ## Milestone 1. Spatial proof of concept
 **Milestone 1A · Visual foundation** was authorized and implemented on 2026-12-17. See the [developer handoff](DEVELOPER_HANDOFF.md) for browser checks and limitations.
@@ -33,21 +33,25 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 - [x] Render the static grid and responsive desktop and mobile Trigger layouts.
 - [x] Check focus, accessible control names, contrast, reduced motion and short landscape sizing.
 
-**Next step · Milestone 1B** awaits Project Manager approval. Spatial navigation, motion and full proof-of-concept validation remain open.
+**Milestone 1B · Spatial engine** is ready for review on `feature/m1b-spatial-engine`. The engineering checks below passed. Independent QA and Lance’s acceptance are pending.
 
-- [ ] Connect the Trigger and skip action to navigation. Enable click and keyboard activation.
+- [x] #7 Render five connected read-only nodes in one React Flow workspace. Support pan and zoom.
+- [x] #8 Enter Meet Lance by click, Enter or Space. Provide immediate Skip and keyboard access to Switch and Projects.
+- [x] #9 Open and revisit the sample About Me and Projects branches and return to Switch.
+- [x] #10 Fit the overview, show a desktop minimap, and provide Quick access, Home, Back and zoom controls.
+- [x] Run lint, type checking, production build and targeted Chrome checks. See [M1B evidence](DEVELOPER_HANDOFF.md).
+
+**Upcoming · M1C and M1D** require separate authorization.
+
 - [ ] Add subtle cursor repulsion with a static touch and reduced-motion fallback.
 - [ ] Signal animation and camera land on Meet Lance without a route reload.
-- [ ] Switch with two sample destinations (Projects and About Me), plus direct access back to home/overview.
-- [ ] Pan, zoom, minimap, fit-to-view; visitor cannot edit graph.
 - [ ] Visited node and edge states update; repeated clicks cancel/replace motion safely.
-- [ ] Mobile and keyboard basic navigation work; text remains readable.
-- [ ] Run available lint, typecheck/build and manual browser checks; document results. No backend or real personal data required.
+- [ ] Complete integrated keyboard, mobile, reduced-motion and accessibility regression checks.
 
 ## Later milestones
 2. All approved nodes and content model; 3. project/blog/credential inspection and shareable routes; 4. complete responsive and accessibility work; 5. secure n8n contact integration; 6. QA, deployment and documentation. Optional later: light mode, live automation lab, command palette, semantic zoom enhancement. Do not mark milestones complete without evidence.
 
 ## Review and approval
-The [GitHub collaboration protocol](COLLABORATION.md) assigns issue, milestone, PR and documentation maintenance to Codex. ChatGPT reviews independently. Lance retains final approval. [PR #30](https://github.com/lncekent/lance-automation/pull/30) submits M0 and M1A together from `feature/m1a-visual-foundation`. Issues #1–5 remain open for review.
+The [GitHub collaboration protocol](COLLABORATION.md) assigns issue, milestone, PR and documentation maintenance to Codex. ChatGPT reviews independently. Lance retains final approval. [PR #30](https://github.com/lncekent/lance-automation/pull/30) merged M0 and M1A. The [M1B milestone](https://github.com/lncekent/lance-automation/milestone/4) tracks Issues #7–10.
 
 At the end of each approved development milestone, update the [developer handoff](DEVELOPER_HANDOFF.md) with evidence for review. Stop at the authorized milestone boundary. Commits, pushes, merges and destructive Git operations require explicit authorization.
