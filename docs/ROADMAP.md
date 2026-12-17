@@ -43,9 +43,9 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 
 **Milestone 1C · Execution and motion** has passed the local engineering checks below. [Issues #11–13](https://github.com/lncekent/lance-automation/milestone/5) remain open for independent QA and Lance’s approval.
 
-- [x] #11 Sequence the Trigger, signal and camera reveal without a reload. Keep inactive connections neutral and reserve blue for the executing path. Check both branches, Skip, Continue and reduced motion.
-- [x] #12 Replace pending travel on new input. Mark only completed visits and traversals with checkmarks and dashed paths for this session.
-- [x] #13 Displace nearby dots on mouse movement. Restore the static grid on idle, touch, hidden pages and reduced motion.
+- [x] #11 Keep Execute stationary during the idle ripple. Hand off activation to React Flow. Distinguish gray unexplored paths, dashed Digital Blue history and the solid Signal Blue pulse.
+- [x] #12 Finish active travel once on resize. Cancel replaced trips without stale focus, signals or visits. Preserve checkmarks and actual traversals for this session.
+- [x] #13 Hold displacement under a stationary mouse. Stop drawing when settled, ease back on exit and retain static touch and reduced-motion fallbacks.
 
 **Milestone 1D · Accessibility and validation** requires separate authorization.
 

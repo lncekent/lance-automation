@@ -2,6 +2,25 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-17 | M1C interaction and QA revision
+
+**Status** — Revised [PR #32](https://github.com/lncekent/lance-automation/pull/32) on `feature/m1c-execution-motion` after QA and Lance’s testing. Updated the open criteria in [#11](https://github.com/lncekent/lance-automation/issues/11), [#12](https://github.com/lncekent/lance-automation/issues/12) and [#13](https://github.com/lncekent/lance-automation/issues/13). The connection and idle-grid rules here supersede the original M1C notes below.
+
+### Changes and findings
+
+- **Grid · `5362423`** — Reproduced the stationary pointer losing all displacement. Updated `components/motion/DotGrid.tsx` and both grid SVGs in `public/trigger/`. Retained the requested 120 px radius, 30 px maximum offset, 1 px dot radius and #383838 after visual review. Canvas sampling confirmed that displaced pixels remained unchanged while drawing stopped. Moving away and leaving restored the original grid and stopped drawing again.
+- **Trigger · `0463459`** — Updated `components/nodes/Trigger.tsx`, `app/page.module.css` and workspace styles. The 2.8 s ripple leaves button bounds stable and stops on activation. Hover, Skip, Continue and reduced motion passed. Desktop and mobile captures exposed overlapping text during the first handoff attempt. Labels now fade before the route graphic crosses into the same React Flow instance over 160 ms. Back and a motion preference change during this handoff passed.
+- **Navigation · `0463459`** — Updated `components/workspace/Workspace.tsx` and `useJourney.ts`. Previously, a resize during travel displayed Projects without recording it and Back skipped it. Repeated resize now focused Projects once, recorded the correct edge and restored Projects from Overview. Rapid changes, zoom, drag and keyboard takeover left abandoned nodes unchecked and untraversed. Verified solid Signal Blue during execution, dashed Digital Blue after completion and gray on the other branch. A direct jump to Projects added no Switch edge.
+- Updated README, interaction spec, design system, architecture, roadmap and decisions. Replaced only the selected [desktop activation](screenshots/m1c/activation-1440x900.png) and [mobile history](screenshots/m1c/history-390x844.png) captures. Other checks remain under ignored `.qa/m1c/`. No dependencies changed.
+
+### Checks and review boundary
+
+- `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` (4/4 static pages) and `git diff --check` passed.
+- Used Chrome DevTools Protocol with `next start --hostname 127.0.0.1 --port 3012`. Checked 1440×900, 1024×768, 390×844, 320×568 and 568×320. Keyboard navigation, accessibility-tree names, viewport restoration, minimap, read-only graph, touch-emulated pan, pinch and scroll, reduced motion, DPR limits and listener cleanup passed.
+- Used `gh issue view`, `gh issue edit` and `gh pr view` to reconcile scope and check GitHub state. Acceptance boxes remain open.
+
+**Next action** — Independent QA should repeat the stationary-pointer, resize, cancellation and handoff checks. Physical touch hardware, screen-reader software and other browser engines remain untested. No known blocking defect in the Chrome checks. Lance’s approval is required before merge, issue closure or M1D.
+
 ## 2026-12-17 | M1C execution and motion
 
 **Status** — Implemented on `feature/m1c-execution-motion` from synchronized `main` at `221867f`. Ready for independent QA. M1C, Issues #11–13 and integrated M1 remain open. Lance has authorized submission only.

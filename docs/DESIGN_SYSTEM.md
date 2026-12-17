@@ -32,8 +32,9 @@ Official brand: Deep Navy #101828, Digital Blue #2563EB, Soft White #F8FAFC. Web
 | text | #F8FAFC | Primary text |
 | secondary | #A1A1AA | Secondary text |
 | decorative | #71717A | Decorative metadata; check contrast before use as text |
-| accent | #2563EB | Primary actions |
-| signal | #60A5FA | Active connections, status labels |
+| accent | #2563EB | Primary actions and dashed completed paths |
+| signal | #60A5FA | Executing connection, pulse, status labels and idle Trigger ripple |
+| grid | #383838 | 1 px radius dots on the 24 px grid |
 
 Blue represents action; keep idle states mainly monochrome. Theme tokens must permit future light mode, but do not implement the toggle yet. Verify WCAG contrast, especially small labels and blue buttons.
 

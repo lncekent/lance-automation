@@ -6,7 +6,7 @@ Lance Automation is Lance’s AI automation portfolio. The planned experience tu
 
 Choose **Execute workflow** to meet Lance or **Skip intro** to arrive immediately. Select **Curiosity detected** to explore sample Projects and About Me branches. **Quick access** and **Fit view** show all five connected nodes, including the opening Trigger. **Home** returns to Meet Lance and **Back** restores the previous view.
 
-The blue signal follows the selected connection. Checkmarks and dashed paths show completed visits until the page reloads. Choose another destination, pan or zoom to interrupt travel. Reduced motion skips the animated sequence. The dot grid responds locally to mouse movement and stays static on touch and reduced motion.
+An idle ripple surrounds Execute workflow. A bright blue pulse follows the executing connection. Checkmarks and dashed Digital Blue paths show completed visits and traversals until the page reloads. Unexplored paths stay gray. Choose another destination, pan or zoom to interrupt travel. Reduced motion skips the animated sequence. Nearby dots stay displaced under a stationary mouse and ease back on exit. Touch and reduced motion keep the grid static.
 
 The portrait, counts and sample content are placeholders. Contact is disabled.
 

@@ -56,9 +56,11 @@ React Flow computes the camera with `getViewportForBounds` and applies it with `
 
 `Trigger` scopes the activation sequence with `useGSAP`. Continue and Skip bypass it. `useJourney` pairs a React Flow camera request with a GSAP reveal. The custom edge reads its own signal progress and opacity from the persistent canvas so React Flow can replace an SVG path while measuring nodes. Direct jumps do not imply traversing intermediate nodes.
 
-Only the current completed navigation can record a visit, save a traversed connection or move heading focus. A replacement cancels the current camera request at its actual position and reverts the timeline. Checkmarks, accessible names and dashed neutral lines distinguish completed visits. The sets live in React memory and clear on reload.
+The idle ripple runs on a CSS pseudo-element until activation. During the first 160 ms of React Flow travel, the inert Trigger fades over the shared grid. Only a completed navigation can record a visit, save a traversed connection or move heading focus. Resize replaces the camera request and finishes the pending trip at the new bounds. A manual interruption clears that pending target and reverts the timeline. A replacement starts from the last completed stop.
 
-The SVG supplies the resting grid. Canvas 2D repaints displaced dots within a 96 CSS pixel radius, capped at 256 unsettled dots and a six-million-pixel backing buffer. The loop stops after settling and clears on visibility changes. Touch and reduced motion retain the SVG.
+Checkmarks and accessible names identify completed nodes. The set of traversed edge IDs controls dashed Digital Blue strokes. The temporary solid Signal Blue overlay can be removed without erasing earlier history. Both sets live in React memory and clear on reload.
+
+The SVG supplies the resting grid. Canvas 2D tracks the last mouse position and eases offsets within a 120 CSS pixel radius. It retains up to 256 dots with a six-million-pixel backing buffer. Drawing stops at the displaced target or at rest and clears on visibility changes. Touch and reduced motion retain the SVG.
 
 ## Approved boundaries
 Keep typed content independent of the graph. Introduce shared UI, production content and contact modules only when their milestones require them.
