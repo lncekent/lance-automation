@@ -11,17 +11,31 @@ type Profile = {
   tools: string[];
 };
 
+export type PublicLink = { label: string; href: `https://${string}` };
+
 export type Project = Entry & {
   kind: "Demo concept" | "Learning project" | "Client work";
   tools?: string[];
+  preview?: string[];
   workflow?: string[];
+  problem?: string;
+  input?: string;
+  output?: string;
+  approach?: string;
+  results?: string;
+  links?: PublicLink[];
 };
 
-export type Post = Entry & { kind: "Update" | "Article"; date?: string };
+export type Post = Entry & { date?: string } & (
+  | { kind: "Update" }
+  | { kind: "Article"; sections: { heading: string; text: string }[]; links?: PublicLink[] }
+);
+
 export type Credential = {
   id: string;
   title: string;
   category: "certification" | "recognition" | "community";
+  description?: string;
   issuer?: string;
   date?: string;
   evidence?: `https://${string}`;
@@ -44,21 +58,36 @@ export const projects: Project[] = [
     kind: "Demo concept",
     title: "Intelligent email assistant",
     summary: "Classify incoming messages and prepare drafts.",
-    workflow: ["In", "AI", "If", "Out"],
+    preview: ["In", "AI", "If", "Out"],
+    problem: "Manually sorting and responding to emails can be repetitive.",
+    input: "Sample email",
+    output: "Categorized message and draft for review",
+    workflow: ["Email received", "Classify intent", "Route / draft", "Human review"],
+    approach: "Classify, route and prepare a response for human approval.",
   },
   {
     id: "lead-pipeline",
     kind: "Demo concept",
     title: "Automated lead pipeline",
     summary: "Capture, qualify and route business inquiries.",
-    workflow: ["In", "AI", "If", "Out"],
+    preview: ["In", "AI", "If", "Out"],
+    problem: "Which inquiries should go to which team?",
+    input: "Sample business inquiry",
+    output: "Qualified inquiry with a proposed destination",
+    workflow: ["Inquiry", "Capture", "Qualify", "Route"],
+    approach: "Use the details in an inquiry to decide where to route it.",
   },
   {
     id: "document-processing",
     kind: "Demo concept",
     title: "Document processing",
     summary: "Extract, validate and organize information.",
-    workflow: ["In", "AI", "If", "Out"],
+    preview: ["In", "AI", "If", "Out"],
+    problem: "How can information from a document be organized for review?",
+    input: "Sample document",
+    output: "Organized information for review",
+    workflow: ["Document", "Extract", "Validate", "Organize"],
+    approach: "Extract the relevant information and check it before organizing it.",
   },
 ];
 
