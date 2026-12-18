@@ -56,7 +56,7 @@ The authorized verification and documentation work is complete as of 2026-12-17.
 
 ## Milestone 2. Portfolio nodes and content
 
-Lance authorized implementation and review from synchronized `main` at `a019c99`. [M2](https://github.com/lncekent/lance-automation/milestone/7) and its issues remain open for QA and PM acceptance.
+Independent QA and Lance accepted [PR #35](https://github.com/lncekent/lance-automation/pull/35) at `564b7a9`. It merged at `279e7d8`. [M2](https://github.com/lncekent/lance-automation/milestone/7) and Issues #16–22 are closed.
 
 - [x] #16 Separate typed records from UI, exclude demo concepts from counts and link each metric to its destination.
 - [x] #17 Connect five Switch choices, Overview, minimap, history, active routes and direct Contact.
@@ -65,14 +65,24 @@ Lance authorized implementation and review from synchronized `main` at `a019c99`
 - [x] #20 Support updates and article previews with an honest empty Blogs activity log.
 - [x] #21 Group approved achievements by category and distinguish available public evidence from missing evidence.
 - [x] #22 Validate the local Contact preview and confirm that nothing is sent.
-- [ ] Obtain independent QA and Lance’s decision on the submitted revision. Merging, closing M2 and starting M3 require separate authorization.
+- [x] Retain owner approval of portrait, personal records, project evidence, articles, credentials and direct contact information in [#36](https://github.com/lncekent/lance-automation/issues/36).
+
+## Milestone 3. Inspection and shareable routes
+
+[M3](https://github.com/lncekent/lance-automation/milestone/8) started from synchronized `main` at `279e7d8`. The checks below record implementation evidence. Issues #23–26 remain open.
+
+- [x] #23 Open each labeled project concept by ID. Present accessible workflow steps, inputs, outputs and case study information. Identify unpublished tools and results.
+- [x] #24 Keep updates inline. Support article previews, full text, headings, dates and approved links. Exercise unpublished record types with temporary fixtures.
+- [x] #25 Open credential details by ID, expose approved evidence and handle missing evidence. Keep the live collection empty pending publication approval.
+- [x] #26 Test shareable section and record URLs, metadata, refresh, unknown content, browser history, camera, scroll and focus restoration.
+- [ ] Obtain independent QA and Lance’s approval before merging, closing M3 or starting M4.
 
 ## Later milestones
-- M3 adds inspection and shareable routes. M4 completes responsive and accessibility coverage. M5 introduces secure n8n delivery.
+- M4 completes responsive and accessibility coverage. M5 introduces secure n8n delivery.
 - After M5, complete [enhancement and stabilization](https://github.com/lncekent/lance-automation/milestone/10) before M6 production QA, deployment and documentation. [#34](https://github.com/lncekent/lance-automation/issues/34) tracks optional layout and shared-style review.
 - Prioritize feature completeness. Fix functional blockers and unmet acceptance criteria within their phase. Record optional UX and refactoring work in the GitHub backlog. Light mode, a live automation lab, command palette and semantic zoom remain discretionary.
 
 ## Review and approval
-Lance accepted M0 and M1A through M1D, including the integrated journey. Issues #1–15 and the six corresponding milestones are closed under the [collaboration protocol](COLLABORATION.md).
+Lance accepted M0, M1A through M1D, integrated M1 and M2. Issues #1–22 and the seven corresponding milestones are closed under the [collaboration protocol](COLLABORATION.md).
 
 At the end of each approved development milestone, update the [developer handoff](DEVELOPER_HANDOFF.md) with evidence for review. Stop at the authorized milestone boundary. Commits, pushes, merges and destructive Git operations require explicit authorization.

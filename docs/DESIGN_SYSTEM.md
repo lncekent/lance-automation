@@ -44,6 +44,8 @@ Inter throughout, preferably via Next.js font optimization. Apple-inspired restr
 
 ## Components
 
+Use frame 07 for case studies. Arrange workflow steps, input and output beside the problem and approach. Use a readable ordered list for the diagram and stack the steps vertically on compact screens. Keep the demo label explicit and describe unavailable tooling and results honestly. Full articles use a narrower reading column. Credential details pair public evidence with the selected issuer and date when available.
+
 Use V.01 frames 03–06, 08–12 and 14 for M2. Preserve the conversational Switch, three-column profile and library layouts, activity list and split Contact panel. Stack content as panel width narrows. Use a dash for unpublished totals and visibly identify demo concepts. Keep the output preview and confirmation explicit about simulated delivery. Omit unavailable actions and links.
 
 Keep the 80 px rounded-square Trigger and lightning icon from V.01. A single Signal Blue outline pulses around the idle action, with less expansion on compact screens. Omit static rings and disable the pulse for reduced motion. Retain subtle hover brightness, visible keyboard focus and the click sequence.
