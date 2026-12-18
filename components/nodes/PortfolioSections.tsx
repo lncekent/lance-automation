@@ -1,6 +1,25 @@
+import { createContext, useContext } from "react";
+import { pathFor, type Inspection } from "@/lib/workspace/routes";
 import { credentials, posts, profile, projects, type Credential } from "@/lib/content/portfolio";
 import { sectionIds, sections, type Section, type View } from "@/lib/workspace/graph";
 import { Contact } from "./Contact";
+
+export const Inspect = createContext<(detail: Inspection) => void>(() => {});
+
+function InspectLink({ detail, children }: { detail: Inspection; children: string }) {
+  const inspect = useContext(Inspect);
+  return (
+    <a href={pathFor({ view: detail.collection, detail })} data-inspect={detail.record.id}
+      className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-signal hover:underline"
+      onClick={event => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        inspect(detail);
+      }}>
+      {children}<span className="sr-only"> for {detail.record.title}</span><span aria-hidden="true"> ↗</span>
+    </a>
+  );
+}
 
 type Navigate = (view: View) => void;
 const label = "text-label uppercase text-signal";
@@ -70,19 +89,20 @@ function Projects() {
   if (!projects.length) return <p className={card}>No projects have been published yet.</p>;
   return (
     <div className={grid}>
-      {projects.map(({ id, kind, title: name, summary, workflow, tools }, i) => (
-        <article key={id} id={id} className={card}>
-          <p className={label}>{kind} / {String(i + 1).padStart(2, "0")}</p>
-          {workflow?.length ? (
+      {projects.map((project, i) => (
+        <article key={project.id} id={project.id} className={card}>
+          <p className={label}>{project.kind} / {String(i + 1).padStart(2, "0")}</p>
+          {project.preview?.length ? (
             <ol aria-label="Workflow preview" className="relative my-7 flex flex-wrap justify-between gap-1 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-signal">
-              {workflow.map((step, index) => (
+              {project.preview.map((step, index) => (
                 <li key={index} className="relative grid min-h-11 min-w-11 place-items-center rounded-lg border border-line bg-raised px-2 text-label text-signal uppercase">{step}</li>
               ))}
             </ol>
           ) : null}
-          <h2 className={title}>{name}</h2>
-          <p className="mt-3">{summary}</p>
-          {tools?.length ? <p className="mt-4 text-sm">{tools.join(" · ")}</p> : null}
+          <h2 className={title}>{project.title}</h2>
+          <p className="mt-3">{project.summary}</p>
+          {project.tools?.length ? <p className="mt-4 text-sm">{project.tools.join(" · ")}</p> : null}
+          <InspectLink detail={{ collection: "projects", record: project }}>View case study</InspectLink>
         </article>
       ))}
     </div>
@@ -97,6 +117,9 @@ function Blogs() {
           <p className={label}>{post.kind}{post.date && <> / <time dateTime={post.date}>{post.date}</time></>}</p>
           <h2 className={title}>{post.title}</h2>
           <p className="mt-3 whitespace-pre-line">{post.summary}</p>
+          {post.kind === "Article" && (
+            <InspectLink detail={{ collection: "blogs", record: post }}>Read article</InspectLink>
+          )}
         </article>
       )) : (
         <div className={card}>
@@ -130,6 +153,7 @@ function Achievements() {
                 {item.evidence
                   ? <a className="inline-flex min-h-11 items-center text-signal underline" href={item.evidence}>View evidence for {item.title}</a>
                   : <p>Public evidence unavailable.</p>}
+                <InspectLink detail={{ collection: "achievements", record: item }}>View details</InspectLink>
               </div>
             )) : <p className="mt-3">No entries published yet.</p>}
           </article>
