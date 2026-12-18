@@ -1,24 +1,41 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { ReactFlowInstance, Viewport } from "@xyflow/react";
 import { connectionBetween, layout, type Destination, type Size, type View, type WorkspaceNode } from "@/lib/workspace/graph";
+import { describe, pathFor, type Inspection, type Route } from "@/lib/workspace/routes";
 import { animateJourney } from "@/components/motion/journey";
 
-type Snapshot = { view: View; viewport: Viewport; size: Size };
-type Target = { view: View; from: View; restore?: Snapshot; immediate?: boolean };
-const start: Target = { view: "trigger", from: "trigger" };
+type Snapshot = Route & {
+  viewport: Viewport;
+  size: Size;
+  scrollTop: number;
+  opener?: string;
+};
+
+type Target = Route & {
+  from: View;
+  restore?: Snapshot;
+  immediate?: boolean;
+  action?: "push" | "replace" | "restore";
+};
+
+function readingPanel(canvas: HTMLElement, detail?: Inspection) {
+  return detail ? document.querySelector<HTMLElement>("[data-inspection]") : canvas.querySelector("section");
+}
 
 export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, size: Size,
-  canvas: RefObject<HTMLDivElement | null>) {
-  const [target, setTarget] = useState(start);
+  canvas: RefObject<HTMLDivElement | null>, initial: Route) {
+  const [target, setTarget] = useState<Target>(() => ({ ...initial, from: initial.view, immediate: true }));
   const [handoff, setHandoff] = useState(false);
-  const [history, setHistory] = useState<Snapshot[]>([]);
-  const [visited, setVisited] = useState<ReadonlySet<View>>(new Set(["trigger"]));
-  const [routeEnd, setRouteEnd] = useState<Destination>("trigger");
-  const lastTarget = useRef(start);
+  const [depth, setDepth] = useState(0);
+  const [visited, setVisited] = useState<ReadonlySet<View>>(() => new Set([initial.view]));
+  const [routeEnd, setRouteEnd] = useState<Destination>(initial.view === "overview" ? "trigger" : initial.view);
+  const lastTarget = useRef<Target | null>(null);
   const pending = useRef<Target | null>(null);
-  const arrived = useRef(start);
+  const arrived = useRef(target);
   const movement = useRef<(() => void) | null>(null);
-  const { view } = target;
+  const snapshots = useRef<Snapshot[]>([]);
+  const index = useRef(0);
+  const { view, detail } = target;
   const graph = useMemo(() => layout(view, size), [view, size]);
 
   const interrupt = useCallback(() => {
@@ -26,27 +43,88 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
     movement.current?.();
   }, []);
 
+  const pushEntry = useCallback((route: Route) => {
+    index.current += 1;
+    snapshots.current.length = index.current;
+    window.history.pushState({ portfolioIndex: index.current }, "", pathFor(route));
+    setDepth(index.current);
+  }, []);
+
+  // The browser owns Back and Forward. Keep camera and reading positions local
+  // to this mounted workspace, never in a public URL or the inquiry form.
+  const remember = useCallback((opener?: string) => {
+    if (!flow || !canvas.current || arrived.current !== target) return;
+    const snapshot = {
+      view, detail, size, viewport: flow.getViewport(), opener,
+      scrollTop: opener ? canvas.current.querySelector("section")?.scrollTop ?? 0 : 0,
+    };
+    snapshots.current[index.current] = snapshot;
+    return snapshot;
+  }, [canvas, detail, flow, size, target, view]);
+
   const navigate = useCallback((next: View, immediate = false) => {
     interrupt();
-    // A replacement inherits the last completed stop. Never push a half-finished view.
-    if (flow && arrived.current === target) {
-      const viewport = flow.getViewport();
-      const framed = graph.viewport;
-      if (next !== view || viewport.x !== framed.x || viewport.y !== framed.y || viewport.zoom !== framed.zoom) {
-        setHistory(previous => [...previous, { view, size, viewport }]);
-      }
-    }
+    const saved = remember();
+    const framed = graph.viewport;
+    const same = saved && next === view && !detail && saved.viewport.x === framed.x &&
+      saved.viewport.y === framed.y && saved.viewport.zoom === framed.zoom;
     if (view === "trigger" && next === "meet" && !immediate) setHandoff(true);
-    setTarget({ view: next, from: arrived.current.view, immediate });
-  }, [flow, graph, interrupt, size, target, view]);
+    setTarget({ view: next, from: arrived.current.view, immediate, action: same ? "replace" : "push" });
+  }, [detail, graph, interrupt, remember, view]);
 
-  function back() {
-    const restore = history.at(-1);
-    if (!restore) return;
+  function inspect(item: Inspection) {
     interrupt();
-    setHistory(history.slice(0, -1));
-    setTarget({ view: restore.view, from: view, restore, immediate: true });
+    // A visitor may activate a visible link before camera travel finishes.
+    // That explicit choice establishes the source collection as the return stop.
+    if (arrived.current !== target) {
+      pushEntry(target);
+      arrived.current = target;
+    }
+    const saved = remember(item.record.id);
+    setTarget({ view: item.collection, detail: item, from: view, immediate: true, action: "push",
+      restore: saved && { ...saved, opener: undefined, scrollTop: 0 } });
   }
+
+  const back = useCallback(() => {
+    interrupt();
+    if (arrived.current !== target) {
+      setTarget({ ...arrived.current, from: view, immediate: true, action: "restore", restore: snapshots.current[index.current] });
+    } else if (index.current > 0) {
+      window.history.back();
+    } else if (detail) {
+      // A shared link may have no previous portfolio entry.
+      setTarget({ view, from: view, immediate: true, action: "replace" });
+    }
+  }, [detail, interrupt, target, view]);
+
+  useLayoutEffect(() => {
+    function restore(event: PopStateEvent) {
+      const next = event.state?.portfolioIndex;
+      const saved = snapshots.current[next];
+      if (!saved || pathFor(saved) !== window.location.pathname) {
+        // A refresh can leave entries from an earlier instance in this tab.
+        // Let the App Router resolve that URL without stale local state.
+        window.location.reload();
+        return;
+      }
+      interrupt();
+      // Forward into an inspection must retain its originating link for the
+      // next Back, even when focus moved elsewhere in the collection.
+      remember(saved.detail?.collection === view ? saved.detail.record.id : undefined);
+      index.current = next;
+      setDepth(next);
+      setTarget({ view: saved.view, detail: saved.detail, from: view, immediate: true, action: "restore", restore: saved });
+    }
+    function escape(event: KeyboardEvent) {
+      if (detail && event.key === "Escape" && !event.repeat) back();
+    }
+    window.addEventListener("popstate", restore);
+    window.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("popstate", restore);
+      window.removeEventListener("keydown", escape);
+    };
+  }, [back, detail, interrupt, remember, view]);
 
   useLayoutEffect(() => {
     if (!flow || !canvas.current) return;
@@ -95,11 +173,29 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
         setRouteEnd(view);
         setVisited(previous => previous.has(view) ? previous : new Set(previous).add(view));
       }
+      // Publish only completed moves. A superseded animation never becomes
+      // a browser entry or a visited destination.
+      if (target.action === "push") {
+        pushEntry(target);
+      } else if (target.action !== "restore") {
+        window.history.replaceState({ portfolioIndex: index.current }, "", target.action ? pathFor(target) : location.href);
+      }
+      const meta = describe(target);
+      document.title = meta.title;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+
+      const panel = readingPanel(root, detail);
       const heading = document.querySelector<HTMLElement>("h1:not([inert] *)");
-      // Home can reuse an already scrolled panel. Reset its reading position
-      // without letting browser focus scroll the React Flow viewport.
-      heading?.closest("section")?.scrollTo({ top: 0 });
-      heading?.focus({ preventScroll: true });
+      const opener = restore?.opener && panel?.querySelector<HTMLElement>(
+        `[data-inspect="${CSS.escape(restore.opener)}"]`
+      );
+      panel?.scrollTo({ top: restore?.scrollTop ?? 0 });
+      if (opener) {
+        opener.focus({ preventScroll: true });
+        if (!sameSize) opener.scrollIntoView({ block: "nearest" });
+      } else if (target.action || view !== "trigger") {
+        heading?.focus({ preventScroll: true });
+      }
     }
 
     function finish() {
@@ -130,7 +226,7 @@ export function useJourney(flow: ReactFlowInstance<WorkspaceNode> | undefined, s
       }
     });
     return cancel;
-  }, [canvas, flow, graph, size, target, view]);
+  }, [canvas, detail, flow, graph, pushEntry, size, target, view]);
 
-  return { graph, view, handoff, visited, routeEnd, navigate, interrupt, back, canGoBack: history.length > 0 };
+  return { graph, view, handoff, visited, routeEnd, navigate, interrupt, inspect, detail, back, canGoBack: depth > 0 || !!detail };
 }

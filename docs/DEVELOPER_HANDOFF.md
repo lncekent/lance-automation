@@ -2,6 +2,37 @@
 
 The Developer updates this record at the end of each approved development milestone for the Project Strategist, QA Reviewer and Project Manager. Add the newest dated entry first and retain earlier results. Distinguish completed checks from pending work.
 
+## 2026-12-18 | M3 inspection and shareable routes
+
+**Status** — Implemented [typed records and routes](https://github.com/lncekent/lance-automation/commit/44c34de) and [inspection and navigation](https://github.com/lncekent/lance-automation/commit/43fac43c1f9b93c02377a7f19639e036f77b6572) on `feature/m3-inspection-routes`. [M3 and Issues #23–26](https://github.com/lncekent/lance-automation/milestone/8) await independent QA and Lance’s approval.
+
+**M2 acceptance** — Verified [PR #35](https://github.com/lncekent/lance-automation/pull/35) still pointed to `564b7a9` before merging with `gh pr merge --merge --match-head-commit`. Used `gh api` to complete both criteria on each of #16–22 and close M2. The REST milestone summary lagged behind its item list. GitHub GraphQL confirmed the milestone closed and all seven issues closed as completed. Synchronized local and remote-tracking main at `279e7d8` with `git fetch origin main:main` and created the feature branch there. [#36](https://github.com/lncekent/lance-automation/issues/36) retains the publication requirements.
+
+### Changes and evidence
+
+- `lib/content/portfolio.ts` and `lib/workspace/{destinations,graph,routes}.ts` separate reusable metadata and public records from the camera. Project examples are illustrative. No personal claims, client results or new dependencies were added.
+- `app/layout.tsx`, `app/[...path]/page.tsx` and `app/not-found.tsx` provide stable URLs, descriptions and recovery links. Direct entry skips Trigger.
+- `PortfolioSections.tsx`, `InspectionView.tsx`, `Workspace.tsx`, its CSS Module and `useJourney.ts` add real record links, a scrollable reading panel and browser history. The graph stays mounted. The Trigger, existing spatial engine and local Contact preview remain available.
+- Updated agent guidance, README, architecture, interaction and design specifications, roadmap and decisions. Compared the email case study with [V.01 frame 07](https://www.figma.com/design/vAD09U0g1wai5YAP3t3O0O?node-id=5-319). Selected [desktop 1440×900](screenshots/m3/inspection-desktop.png) and [mobile 390×844](screenshots/m3/inspection-mobile.png).
+
+### Verification
+
+| Check | Actual result |
+|---|---|
+| `npm.cmd ls --depth=0`, `npm.cmd run lint`, `.\node_modules\.bin\tsc.cmd --noEmit --incremental false`, `npm.cmd run build` | Passed. Next.js 16.5.2 generated 16/16 static pages in the public build. |
+| Production server with inline Node and DevTools Protocol checks in Chrome 158 and Edge 159 | Eight section and workspace URLs and three project URLs returned 200 with descriptive metadata. Direct load, refresh, Back and Forward after reload, collection fallback, keyboard and reduced motion passed. No browser errors or warnings on the final runs. |
+| #23 and #26 | Open a case study from a panned, zoomed Projects panel. Return with the collection button, browser Back or Escape. Verified the original camera, selected node, active route, link focus and graph identity. The 390×844 test restored a 526 px list offset. Resizing reframed the node and kept the opener visible. |
+| Inspection regressions | Corrected underlying cards showing through the panel, lost opener focus after Forward and a premature click returning to Switch. Retested a link activated during camera travel, repeated history traversal and the full path back through Trigger. |
+| #24 and #25 | Inline React rendering checked typed records and public links. A separate build under ignored `.qa/` used explicitly temporary fixtures. Chrome checked inline updates, a full article, two credentials with and without evidence, matching URLs and metadata, link destinations, browser Back, Escape and source focus. No external evidence request or fixture data was published. |
+| Responsive and accessibility | Checked a single exposed level-one heading, named controls and ordered workflow text in the accessibility tree. Emulated touch open and return passed at 320×568, 390×844 and 568×320. Checked Overview, navigation interruption, eight nodes, seven connections and local Contact validation. |
+| Unknown records | Six invalid paths showed recovery links and noindex. Next.js streamed the missing page with HTTP 200 in the final production run. The recovery link to Blogs worked. |
+
+### Open items and next action
+
+No known M3 blocker. Both tested browsers use Chromium. Physical touch devices, standalone screen readers, Gecko and WebKit remain untested. Approved article bodies, credentials, public evidence and real project documentation are still needed for publication under #36. No live delivery or M4 changes were included.
+
+Independent QA should repeat direct entry and the pan, zoom, inspection, Back and Forward sequence. Await Lance’s approval before merging, closing M3 or starting M4.
+
 ## 2026-12-17 | M2 portfolio nodes and content
 
 **Status** — Ready for independent review on `feature/m2-portfolio-content`. [Content models](https://github.com/lncekent/lance-automation/commit/47c60c5) and [workspace implementation](https://github.com/lncekent/lance-automation/commit/531c7fe41212e426363240b0c1ff27b008e0e951) cover [Issues #16–22](https://github.com/lncekent/lance-automation/milestone/7). All seven issues and M2 await QA and Lance’s approval.

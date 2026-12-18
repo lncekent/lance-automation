@@ -23,19 +23,23 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
-## Repository layout at Milestone 2
+## Repository layout at Milestone 3
 ```text
 app/
   layout.tsx                # root layout, local Inter and metadata
   fonts/                    # Inter variable font and SIL Open Font License
-  page.tsx                  # server entry for the client workspace
+  page.tsx                  # Trigger entry
+  [...path]/page.tsx        # public sections, detail pages and metadata
+  not-found.tsx             # recovery links for unavailable pages
   page.module.css           # responsive Trigger layout
   globals.css               # Tailwind theme tokens and keyboard focus
   favicon.ico
 components/workspace/       # React Flow, interruptible navigation, history and minimap
 components/motion/          # custom signal edge, GSAP timeline and Canvas 2D grid
-components/nodes/           # Trigger, Meet, Switch, portfolio sections and local Contact preview
+components/nodes/           # Trigger, Meet, Switch, sections, inspection and local Contact preview
 lib/content/portfolio.ts    # typed, approved public records and derived metrics
+lib/workspace/destinations.ts # section names and copy shared by server and client
+lib/workspace/routes.ts     # public path resolution and metadata
 lib/workspace/graph.ts      # typed topology, responsive anchors and framing
 public/trigger/             # desktop and mobile grids, unused original ring assets
 public/react-flow-LICENSE.txt  # MIT notice served alongside the app
@@ -52,9 +56,19 @@ Keep the root-level `app/` layout. The local installation and generated outputs 
 ## Spatial engine
 One React Flow instance stays mounted behind the opening Trigger. It is inert until entry. Trigger, Meet and Switch plus five destinations share seven read-only connections. Section metadata supplies the Switch choices, graph edges and Overview cards. IDs stay stable across layouts. Phones follow a vertical graph and short landscape overviews tighten row spacing. Far connections run through gaps between panels. The execution pulse follows the same SVG path. Focused panels scroll independently when their content overflows.
 
-React Flow computes the camera with `getViewportForBounds` and applies it with `setViewport`. Skip and reduced motion move immediately. React state keeps a session stack of views and viewport snapshots. Back restores the saved pan and zoom at the same size, or reframes the destination after a resize. The desktop minimap yields to Quick access and Fit view on small screens.
+React Flow computes the camera with `getViewportForBounds` and applies it with `setViewport`. Skip and reduced motion move immediately. Back restores the saved pan and zoom at the same size, or reframes the destination after a resize. The desktop minimap yields to Quick access and Fit view on small screens.
 
 The React Flow application is named “Portfolio workflow”. On completion, `useJourney` resets only the destination panel’s scroll position before focusing its heading with `preventScroll`. At the Overview fit, `--fit-unit` converts a screen pixel to graph units for focus outlines and compact text. Manual zoom remains under React Flow control.
+
+## Shareable routes and inspection
+
+`/` opens the Trigger. The App Router also serves `/meet`, `/switch`, `/overview`, `/about`, `/projects`, `/blogs`, `/achievements` and `/contact`. Case studies, full articles and credentials use the collection path plus a stable public ID. Short updates stay inline. Keep IDs unique within a collection, URL-safe and independent of titles or array order.
+
+`generateStaticParams` enumerates known routes. Server metadata, collection links and client navigation use the same route definitions. Unknown or unpublished records use `notFound()` and collection recovery links. Next.js can return HTTP 200 for an already streamed missing page with a noindex directive.
+
+Within a mounted workspace, `useJourney` uses the Next.js native History API integration. Completed navigation publishes a URL and updates the title and description. Browser entries store an index. In-memory snapshots keep the selected view, viewport, size and originating record link and scroll offset. Opening a link during camera travel establishes that collection as the return destination. Other abandoned moves create no entry.
+
+The inspection panel occupies the canvas row while the mounted React Flow canvas stays hidden and inert. Back and Forward use the same snapshots as the workspace controls. A fresh load resolves its URL independently and clears local exploration history. Direct inspection has a return path to its collection even without a previous entry.
 
 ## Execution and motion
 

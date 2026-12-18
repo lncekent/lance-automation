@@ -2,13 +2,15 @@
 
 Lance Automation is Lance’s AI automation portfolio. The planned experience turns portfolio navigation into a workflow. Visitors start with a trigger, meet Lance, then follow a branch to projects, background, posts, achievements or contact. They can also jump directly to a section.
 
-**Current preview · M2 portfolio nodes and content**
+**Current preview · M3 inspection and shareable routes**
 
 Choose **Execute workflow** to meet Lance or **Skip intro** to arrive immediately. Select **Curiosity detected** to explore About Me, Projects, Blogs, Achievements or Contact. **Quick access** and **Fit view** show all eight nodes. **Home** returns to Meet Lance and **Back** restores the previous view.
 
 A subtle outline pulses around the idle Trigger. A bright blue pulse follows the executing connection. Solid Digital Blue lines show the current route. Other connections stay gray. Checkmarks remember visited nodes until reload, even after you change branches. Overview preserves the route. Choose another destination, pan or zoom to interrupt travel. Reduced motion skips the animated sequence. Nearby dots stay displaced under a stationary mouse and ease back on exit. Touch and reduced motion keep the grid static.
 
-Use Tab and Shift+Tab to move between controls and Enter or Space to activate them. On smaller screens, scroll the reading panel for more content. Home returns to the start of Meet Lance. Quick access provides a keyboard alternative to exploring the minimap.
+Open `/projects` or `/projects/email-assistant` directly to skip the intro. Copy the address bar URL to share a section or record. Within the workspace, press Escape, use the collection return button or use browser Back to return to the link that opened a case study. Direct visitors can return to the collection without leaving the site.
+
+Use Tab and Shift+Tab to move between controls, Enter for links and Enter or Space for buttons. On smaller screens, scroll the reading panel for more content. Home returns to the start of Meet Lance. Quick access provides a keyboard alternative to exploring the minimap.
 
 The portrait and unpublished counts are placeholders. Projects shows three labeled demo concepts. Other collections have empty states until Lance supplies approved records. **Contact** validates a preview locally and sends nothing.
 

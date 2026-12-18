@@ -1,7 +1,7 @@
 # Lance Automation | Agent instructions
 
 ## Mission and current phase
-Build **The Executable Portfolio**, Lance’s interactive AI automation portfolio. M1 is accepted. M2 covers portfolio nodes and content. Keep inspection in M3 and live contact in M5. Work only within the phase Lance authorizes.
+Build **The Executable Portfolio**, Lance’s interactive AI automation portfolio. M2 is accepted. M3 covers inspection and shareable routes. Keep live contact in M5. Work only within the phase Lance authorizes.
 
 ## Read before editing
 - Follow `docs/COLLABORATION.md`. Read the issue, confirm scope and work on a dedicated branch. Maintain GitHub issues, milestones, PRs and docs. Close work only after verification and Lance's final approval.
@@ -21,6 +21,7 @@ Build **The Executable Portfolio**, Lance’s interactive AI automation portfoli
 - Use Tailwind first for new UI. Keep CSS Modules for spatial behavior, animations and React Flow overrides. Leave unrelated working components intact.
 - Use Inter, neutral black, restrained Digital Blue and meaningful motion. No space theme, generic AI gradients, or identical cards for every node.
 - Never invent personal statistics, credentials, testimonials, results or real project data. Clearly mark demo content and placeholders.
+- Keep published record IDs stable. Check direct URLs, refresh, browser Back, camera and focus restoration when changing navigation or inspection.
 - Keep real secrets server-side, never commit them, and never expose n8n credentials or webhook secrets in client code. No live contact submission until approved and tested.
 - Run available lint, type checks and build after changes; report actual results and anything not tested. Do not claim a visual test was performed unless it was.
 - Follow the [visual evidence policy](docs/COLLABORATION.md#visual-evidence). Keep temporary screenshots, recordings and generated QA artifacts in ignored `.qa/`. For significant UI work, share only representative evidence, usually one desktop and one mobile capture. Preserve useful milestone references in `docs/screenshots/` and verify reviewer access through GitHub or an approved alternative. For nonvisual changes, use code review, test results and the handoff.

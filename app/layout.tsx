@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { describe } from "@/lib/workspace/routes";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -9,11 +10,7 @@ const inter = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Lance Automation | The Executable Portfolio",
-  description:
-    "Everything starts with a trigger. Explore Lance’s AI and automation portfolio.",
-};
+export const metadata: Metadata = describe({ view: "trigger" });
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
